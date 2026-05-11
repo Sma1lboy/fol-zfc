@@ -65,7 +65,7 @@ proof add_zero:
     fdef = use function_def
     fd1 = forall_elim fdef, wf
 
-    esym = use eq_sym
+    esym = use eq_sym_thm
     pi = use pair_injective
 
     fix a0

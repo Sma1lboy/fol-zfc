@@ -1,0 +1,31 @@
+# Path 1: L1 primitive eq_subst (kernel)
+proof subst_kernel:
+    fix x
+    fix y
+    h_eq_a = use data_eq
+    h_eq = forall_elim h_eq_a, x
+    h_eq_xy = forall_elim h_eq, y               # eq(x, y)
+    h_q_all = use data_q
+    h_q_x = forall_elim h_q_all, x              # Q(x)
+    h_q_y = eq_subst h_eq_xy, h_q_x             # Q(y) via L1 kernel rule
+    h1 = forall_intro h_q_y
+    h2 = forall_intro h1
+    qed h2
+
+# Path 2: L3 subst_schema with explicit lambda P (no fixed-var references)
+proof subst_stdlib:
+    fix x
+    fix y
+    h_eq_a = use data_eq
+    h_eq = forall_elim h_eq_a, x
+    h_eq_xy = forall_elim h_eq, y
+    h_q_all = use data_q
+    h_q_x = forall_elim h_q_all, x
+    h_schema = schema_inst subst_schema { P: \z. Q(z) }
+    h_a = forall_elim h_schema, x
+    h_ab = forall_elim h_a, y                   # eq(x,y) -> Q(x) -> Q(y)
+    h_then = implies_elim h_ab, h_eq_xy         # Q(x) -> Q(y)
+    h_q_y = implies_elim h_then, h_q_x          # Q(y)
+    h1 = forall_intro h_q_y
+    h2 = forall_intro h1
+    qed h2

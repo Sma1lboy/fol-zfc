@@ -98,6 +98,19 @@ fol_proof(
     deps = [":ordered_pair"],
 )
 
+fol_library(
+    name = "iota_body_cong_lib",
+    header = "iota_body_cong.fol.def",
+    deps = [":axioms"],
+)
+
+fol_proof(
+    name = "eq_congruence",
+    header = "eq_congruence.fol.def",
+    proof = "eq_congruence.fol.proof",
+    deps = [":ordered_pair"],
+)
+
 fol_proof(
     name = "subset",
     header = "subset.fol.def",

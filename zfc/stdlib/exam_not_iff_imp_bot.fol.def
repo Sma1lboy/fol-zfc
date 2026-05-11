@@ -1,0 +1,8 @@
+include "stdlib.fol.def"
+
+# Verify that `~A` and `(A -> _|_)` are interconvertible at the user level.
+# If both directions prove constructively, isa2fol can freely choose either
+# encoding when lowering Isabelle's `not_def` and `notI` patterns.
+
+claim not_to_imp_bot: forall x. (~Q(x) -> (Q(x) -> _|_))
+claim imp_bot_to_not: forall x. ((Q(x) -> _|_) -> ~Q(x))

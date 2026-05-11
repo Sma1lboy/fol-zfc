@@ -1,0 +1,49 @@
+include "ordered_pair.fol.def"
+
+# ============================================================
+# Equality congruence — the "elem_first_subst" design.
+#
+# Ported from the principled substitution redesign originally worked out
+# in isa2fol's feature/ext-subst-redesign (rs/docs/elem_first_subst/).
+#
+# fol-zfc treats `eq` as a primitive binary predicate, characterized by the
+# `extensionality` axiom. Standard FOL-with-equality builds Leibniz
+# substitution into the logic itself; fol-zfc does not. So substitutivity
+# of `eq` must be stated explicitly for the language's predicates — this is
+# the non-hack replacement for the kernel `eq_subst` rule (which blindly
+# replaces every occurrence of a term).
+#
+# For ZFC's language the only non-equality predicate is `elem`. Its
+# substitutivity splits into two cases:
+#
+#   - SECOND argument (elem_second_subst): derivable from extensionality
+#     alone — proven in eq_congruence.fol.proof.
+#   - FIRST argument (elem_first_subst): NOT derivable from extensionality.
+#     A counter-model survives the addition of all ZF axioms in pure FOL
+#     (the cumulative hierarchy with a "twin" element sharing x's
+#     membership profile but distinguished as a member of some set). It is
+#     admitted here as the single explicit congruence axiom.
+#
+# SOUNDNESS of elem_first_subst: sound in every model of standard ZFC.
+# Standard ZFC is formulated in FOL=, where logical equality already
+# satisfies Leibniz in all positions. Stating it explicitly when working
+# in pure FOL is a packaging move — it does not strengthen the theory.
+#
+# eq_refl / eq_sym_thm / eq_trans are already proven from extensionality
+# in ordered_pair.fol.proof (zero uses of eq_subst). With the lemmas below,
+# `eq` becomes a full congruence on the language.
+# ============================================================
+
+# --- The single admitted congruence axiom: first-position elem ---
+axiom elem_first_subst: forall x. forall y. forall s. (eq(x, y) -> (elem(x, s) -> elem(y, s)))
+
+# --- Derivable congruence lemmas (proved in eq_congruence.fol.proof) ---
+
+# Second-position elem substitutivity — from extensionality.
+claim elem_second_subst: forall x. forall y. forall t. (eq(x, y) -> (elem(t, x) -> elem(t, y)))
+
+# eq atom, first argument rewritten — from eq_sym_thm + eq_trans.
+claim eq_first_subst: forall x. forall y. forall t. (eq(x, y) -> (eq(x, t) -> eq(y, t)))
+
+# eq atom, second argument rewritten — from eq_trans.
+claim eq_second_subst: forall x. forall y. forall s. (eq(x, y) -> (eq(s, x) -> eq(s, y)))

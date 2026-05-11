@@ -757,7 +757,7 @@ bool test_ordered_pair_axioms_loaded() {
 
     // Verify claims are registered
     std::vector<std::string> claims = {
-        "eq_refl", "eq_sym", "eq_trans", "eq_elem_l", "eq_elem_r",
+        "eq_refl", "eq_sym_thm", "eq_trans", "eq_elem_l", "eq_elem_r",
         "pair_injective", "singleton_injective", "singleton_eq_doubleton",
         "doubleton_eq", "pair_elems", "singleton_in_pair", "doubleton_in_pair"
     };

@@ -39,6 +39,7 @@ struct ASTNode {
         DescriptionTerm, // (iota x. φ) - term with bound variable and body formula
         // Schema
         SchemaStmt,          // schema name [vars]: formula
+        AxiomSchemaStmt,     // axiom schema name [vars]: formula  -- axiomatically accepted, no proof required
         ProofStepSchemaInst  // h = schema_inst name { var: formula, ... }
     };
 
@@ -137,6 +138,18 @@ struct ASTNode {
                                       std::vector<ASTNode*>* var_names,
                                       ASTNode* formula_body) {
         auto* node = new ASTNode(SchemaStmt);
+        node->name = schema_name;
+        node->args = var_names;
+        node->body = formula_body;
+        return node;
+    }
+
+    // Axiom schema: axiom schema name [vars]: formula
+    // Same shape as schema, but the runtime auto-marks it as proven (no proof block needed).
+    static ASTNode* make_axiom_schema_stmt(const std::string& schema_name,
+                                            std::vector<ASTNode*>* var_names,
+                                            ASTNode* formula_body) {
+        auto* node = new ASTNode(AxiomSchemaStmt);
         node->name = schema_name;
         node->args = var_names;
         node->body = formula_body;

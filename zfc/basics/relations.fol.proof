@@ -331,7 +331,7 @@ proof rel_ext:
     # Utilities
     rdef = use rel_elem_def
     pu = use pair_unique
-    sym = use eq_sym
+    sym = use eq_sym_thm
     eel = use eq_elem_l
     # Show forall z. (elem(z,r) <-> elem(z,s))
     fix z

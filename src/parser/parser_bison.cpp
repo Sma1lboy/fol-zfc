@@ -413,6 +413,11 @@ std::vector<ParsedStatement> parse_statements(std::string_view input, GlobalCont
             process_schema_stmt(stmt_node, ctx);
             continue;
         }
+        if (stmt_node->type == ASTNode::AxiomSchemaStmt) {
+            process_schema_stmt(stmt_node, ctx);
+            ctx.mark_schema_proven(stmt_node->name);
+            continue;
+        }
         result.push_back(process_axiom_claim_stmt(stmt_node, ctx));
     }
 
@@ -536,6 +541,10 @@ ParseResult parse_with_proofs(std::string_view input, GlobalContext& ctx) {
         } else if (stmt_node->type == ASTNode::SchemaStmt) {
             PROFILE_SCOPE("process_schema");
             process_schema_stmt(stmt_node, ctx);
+        } else if (stmt_node->type == ASTNode::AxiomSchemaStmt) {
+            PROFILE_SCOPE("process_axiom_schema");
+            process_schema_stmt(stmt_node, ctx);
+            ctx.mark_schema_proven(stmt_node->name);
         } else if (stmt_node->type == ASTNode::IncludeStmt) {
             ParsedInclude inc;
             inc.path = stmt_node->name;

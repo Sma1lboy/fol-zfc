@@ -1,0 +1,5 @@
+# Layer 3 stdlib — derived theorems.
+# All schemas declared here are NOT axioms — they are claims to be proved.
+
+# Position-aware Leibniz substitution.
+schema subst_schema [P(1)]: forall a. forall b. (eq(a, b) -> P(a) -> P(b))

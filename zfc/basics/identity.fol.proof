@@ -25,7 +25,7 @@ proof id_func_is_function:
     h_ac_cond = iff_elim_l h_ac2, h_rac
     h_eq_ac = and_elim_r h_ac_cond
     # eq_sym(eq(a,b)) = eq(b,a), eq_trans(eq(b,a), eq(a,c)) = eq(b,c)
-    sym = use eq_sym
+    sym = use eq_sym_thm
     sym1 = forall_elim sym, a
     sym2 = forall_elim sym1, b
     h_ba = implies_elim sym2, h_eq_ab
@@ -147,7 +147,7 @@ proof id_func_injective:
     h_bc_cond = iff_elim_l h_bc2, h_rbc
     h_eq_bc = and_elim_r h_bc_cond
     # eq(a,c) and eq(b,c) -> eq_trans(eq(a,c), eq_sym(eq(b,c))) = eq(a,b)
-    sym = use eq_sym
+    sym = use eq_sym_thm
     sym1 = forall_elim sym, b
     sym2 = forall_elim sym1, c
     h_cb = implies_elim sym2, h_eq_bc
@@ -193,7 +193,7 @@ proof id_func_bijective:
     iddef2 = forall_elim iddef1, x
     h_body = iff_elim_l iddef2, h
     refl = use eq_refl
-    sym = use eq_sym
+    sym = use eq_sym_thm
     # Build surjective onto condition
     fix b
     h_bx = assume elem(b, x)
@@ -272,7 +272,7 @@ proof compose_id_right:
     iddef2 = forall_elim iddef1, x
     h_idbody = iff_elim_l iddef2, h_id
     refl = use eq_refl
-    sym = use eq_sym
+    sym = use eq_sym_thm
     fix a
     fix c
     h_hac_iff = forall_elim h_hbody, a
@@ -372,7 +372,7 @@ proof compose_id_left:
     iddef2 = forall_elim iddef1, y
     h_idbody = iff_elim_l iddef2, h_id
     refl = use eq_refl
-    sym = use eq_sym
+    sym = use eq_sym_thm
     fix a
     fix c
     h_hac_iff = forall_elim h_hbody, a

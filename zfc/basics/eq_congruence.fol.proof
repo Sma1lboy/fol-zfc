@@ -1,0 +1,70 @@
+# Proofs for eq_congruence.fol.def.
+# elem_first_subst is an axiom (see .fol.def) — no proof entry here.
+
+# elem_second_subst: eq(x,y) -> elem(t,x) -> elem(t,y).
+# Forward extensionality at (x,y) gives the membership biconditional;
+# instantiate it at z := t and take the forward direction.
+proof elem_second_subst:
+    fix x
+    fix y
+    fix t
+    h_eq = assume eq(x, y)
+    h_mem = assume elem(t, x)
+    ext = use extensionality
+    ext_x = forall_elim ext, x
+    ext_xy = forall_elim ext_x, y
+    h_all = iff_elim_l ext_xy, h_eq
+    h_iff_t = forall_elim h_all, t
+    h_ty = iff_elim_l h_iff_t, h_mem
+    h_i2 = implies_intro h_ty
+    h_i1 = implies_intro h_i2
+    h_f3 = forall_intro h_i1
+    h_f2 = forall_intro h_f3
+    h_f1 = forall_intro h_f2
+    qed h_f1
+
+# eq_first_subst: eq(x,y) -> eq(x,t) -> eq(y,t).
+# eq_sym_thm turns eq(x,y) into eq(y,x); eq_trans chains it with eq(x,t).
+proof eq_first_subst:
+    fix x
+    fix y
+    fix t
+    h_xy = assume eq(x, y)
+    h_xt = assume eq(x, t)
+    sym = use eq_sym_thm
+    s_x = forall_elim sym, x
+    s_xy = forall_elim s_x, y
+    h_yx = implies_elim s_xy, h_xy
+    trans = use eq_trans
+    t_y = forall_elim trans, y
+    t_yx = forall_elim t_y, x
+    t_yxt = forall_elim t_yx, t
+    h_conj = and_intro h_yx, h_xt
+    h_yt = implies_elim t_yxt, h_conj
+    h_i2 = implies_intro h_yt
+    h_i1 = implies_intro h_i2
+    h_f3 = forall_intro h_i1
+    h_f2 = forall_intro h_f3
+    h_f1 = forall_intro h_f2
+    qed h_f1
+
+# eq_second_subst: eq(x,y) -> eq(s,x) -> eq(s,y).
+# Direct eq_trans on eq(s,x) and eq(x,y).
+proof eq_second_subst:
+    fix x
+    fix y
+    fix s
+    h_xy = assume eq(x, y)
+    h_sx = assume eq(s, x)
+    trans = use eq_trans
+    t_s = forall_elim trans, s
+    t_sx = forall_elim t_s, x
+    t_sxy = forall_elim t_sx, y
+    h_conj = and_intro h_sx, h_xy
+    h_sy = implies_elim t_sxy, h_conj
+    h_i2 = implies_intro h_sy
+    h_i1 = implies_intro h_i2
+    h_f3 = forall_intro h_i1
+    h_f2 = forall_intro h_f3
+    h_f1 = forall_intro h_f2
+    qed h_f1

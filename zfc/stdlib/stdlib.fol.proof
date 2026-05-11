@@ -1,0 +1,14 @@
+# Prove subst_schema by reducing to the L1 kernel rule eq_subst.
+# This makes the schema a derived theorem (no axiom hack).
+
+proof subst_schema:
+    fix a
+    fix b
+    h_eq = assume eq(a, b)
+    h_pa = assume P(a)
+    h_pb = eq_subst h_eq, h_pa
+    h_imp1 = implies_intro h_pb
+    h_imp2 = implies_intro h_imp1
+    h_all_b = forall_intro h_imp2
+    h_all_a = forall_intro h_all_b
+    qed h_all_a

@@ -1,0 +1,28 @@
+# Path 1: kernel rule double_neg_elim
+proof dne_kernel:
+    fix x
+    h_nn = assume ~~Q(x)
+    h_q = double_neg_elim h_nn
+    h_imp = implies_intro h_q
+    h_all = forall_intro h_imp
+    qed h_all
+
+# Path 2: derived from em schema alone (no C++ classical primitive)
+proof dne_from_em:
+    fix x
+    h_em = schema_inst em { P: Q(x) }       # Q(x) | ~Q(x)
+    h_nn = assume ~~Q(x)
+    # Case A: Q(x) -> Q(x)
+    h_a = assume Q(x)
+    h_a_imp = implies_intro h_a
+    # Case B: ~Q(x) -> Q(x) via bottom_elim
+    h_na = assume ~Q(x)
+    h_bot = not_elim h_nn, h_na
+    target = let Q(x)
+    h_qx_from_bot = bottom_elim h_bot, target
+    h_b_imp = implies_intro h_qx_from_bot
+    # Or-elim joins both cases
+    h_q = or_elim h_em, h_a_imp, h_b_imp
+    h_imp = implies_intro h_q
+    h_all = forall_intro h_imp
+    qed h_all

@@ -300,9 +300,16 @@ proof rel_elem_eq:
 
 ### What's Been Proved
 
-The `zfc/basics/` directory contains 20 verified theorems:
-- **Ordered pairs** (15 theorems) — Kuratowski encoding `(a, b) = {{a}, {a, b}}` with full injectivity: `pair(p, a, b) & pair(q, c, d) & eq(p, q) -> eq(a, c) & eq(b, d)`
-- **Functions** (5 theorems) — Functions as sets of ordered pairs: uniqueness, domain/range membership, injectivity
+`zfc/basics/` — **99 verified theorems** across:
+- Ordered pairs (16) — Kuratowski encoding with full injectivity
+- Subset (3), Set operations (18), Functions (7)
+- Relations (30), Cartesian products (4)
+- Typed functions (12), Identity (6), Function space (3)
+
+`zfc/stdlib/` — Layer 3 derived theorems and exams (16 theorems across 4 exam suites).
+See [KERNEL.md](KERNEL.md) for the layered constructive/classical architecture
+and how `subst_schema` derives the position-aware Leibniz substitution from the
+constructive core.
 
 ## Bazel Proof Rules
 

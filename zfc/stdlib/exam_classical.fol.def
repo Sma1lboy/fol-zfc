@@ -1,0 +1,14 @@
+include "classical.fol.def"
+
+# Two paths to the same theorem:
+#   1. dne_kernel: uses C++ primitive `double_neg_elim`.
+#   2. dne_from_em: uses only constructive rules + `em` schema.
+# When both pass, double_neg_elim becomes redundant — `em` alone suffices
+# for classical reasoning at the user-language level.
+#
+# Note: `classical_absurd` exists in C++ proof.h but has no lexer/grammar
+# binding (audit Phase 1), so user-level proofs already cannot invoke it.
+# Only `double_neg_elim` and `excluded_middle` are reachable from .fol.proof.
+
+claim dne_kernel: forall x. (~~Q(x) -> Q(x))
+claim dne_from_em: forall x. (~~Q(x) -> Q(x))

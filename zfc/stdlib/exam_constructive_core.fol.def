@@ -1,0 +1,29 @@
+# Constructive core completeness exam.
+#
+# Each theorem is a tautology of intuitionistic FOL — provable from L1 alone.
+# No classical primitive, no eq_subst, no schema_inst.
+
+# Implication
+claim id: forall x. (Q(x) -> Q(x))
+claim k_combinator: forall x. forall y. (Q(x) -> R(y) -> Q(x))
+
+# Conjunction
+claim and_comm: forall x. ((Q(x) & R(x)) -> (R(x) & Q(x)))
+claim and_assoc: forall x. ((Q(x) & (R(x) & S(x))) -> ((Q(x) & R(x)) & S(x)))
+
+# Disjunction
+claim or_comm: forall x. ((Q(x) | R(x)) -> (R(x) | Q(x)))
+
+# Distribution
+claim distrib_and_over_or: forall x.
+    ((Q(x) & (R(x) | S(x))) -> ((Q(x) & R(x)) | (Q(x) & S(x))))
+
+# Biconditional
+claim iff_refl: forall x. (Q(x) <-> Q(x))
+
+# Negation (constructive)
+claim contradiction_to_anything: forall x. forall y. ((Q(x) & ~Q(x)) -> R(y))
+claim contrapositive_one_way: forall x. ((Q(x) -> R(x)) -> (~R(x) -> ~Q(x)))
+
+# Quantifier exchange (constructive direction only)
+claim forall_and_split: ((forall x. Q(x)) & (forall x. R(x))) -> (forall x. (Q(x) & R(x)))

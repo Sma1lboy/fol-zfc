@@ -1,0 +1,20 @@
+proof subst_with_fixed:
+    fix x
+    fix y
+    fix s
+    h_eq_a = use data_eq
+    h_eq_b = forall_elim h_eq_a, x
+    h_eq = forall_elim h_eq_b, y                # eq(x, y)
+    h_r_a = use data_q
+    h_r_b = forall_elim h_r_a, x
+    h_r_xs = forall_elim h_r_b, s               # R(x, s)
+    # P = \z. R(z, s)  ← references fixed var s
+    h_schema = schema_inst subst_schema { P: \z. R(z, s) }
+    h_a = forall_elim h_schema, x
+    h_ab = forall_elim h_a, y                   # eq(x,y) -> R(x,s) -> R(y,s)
+    h_then = implies_elim h_ab, h_eq            # R(x,s) -> R(y,s)
+    h_r_ys = implies_elim h_then, h_r_xs        # R(y, s)
+    h1 = forall_intro h_r_ys
+    h2 = forall_intro h1
+    h3 = forall_intro h2
+    qed h3

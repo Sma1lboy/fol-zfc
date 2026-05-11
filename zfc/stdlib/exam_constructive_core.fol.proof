@@ -1,0 +1,133 @@
+proof id:
+    fix x
+    h_a = assume Q(x)
+    h_imp = implies_intro h_a
+    h_all = forall_intro h_imp
+    qed h_all
+
+proof k_combinator:
+    fix x
+    fix y
+    h_q = assume Q(x)
+    h_r = assume R(y)
+    # Close R(y) scope: conclusion Q(x) → R(y) -> Q(x)
+    h_inner = implies_intro h_q
+    # Close Q(x) scope: → Q(x) -> (R(y) -> Q(x))
+    h_outer = implies_intro h_inner
+    h_all_y = forall_intro h_outer
+    h_all_x = forall_intro h_all_y
+    qed h_all_x
+
+proof and_comm:
+    fix x
+    h_in = assume Q(x) & R(x)
+    h_q = and_elim_l h_in
+    h_r = and_elim_r h_in
+    h_swap = and_intro h_r, h_q
+    h_imp = implies_intro h_swap
+    h_all = forall_intro h_imp
+    qed h_all
+
+proof and_assoc:
+    fix x
+    h_in = assume Q(x) & (R(x) & S(x))
+    h_q = and_elim_l h_in
+    h_rs = and_elim_r h_in
+    h_r = and_elim_l h_rs
+    h_s = and_elim_r h_rs
+    h_qr = and_intro h_q, h_r
+    h_qrs = and_intro h_qr, h_s
+    h_imp = implies_intro h_qrs
+    h_all = forall_intro h_imp
+    qed h_all
+
+proof or_comm:
+    fix x
+    h_in = assume Q(x) | R(x)
+    # Case Q(x): give R(x) | Q(x) via or_intro_r (Q is right side)
+    h_q_case = assume Q(x)
+    let_r = let R(x)
+    h_q_to_or = or_intro_r let_r, h_q_case
+    h_q_imp = implies_intro h_q_to_or
+    # Case R(x): give R(x) | Q(x) via or_intro_l (R is left side)
+    h_r_case = assume R(x)
+    let_q = let Q(x)
+    h_r_to_or = or_intro_l h_r_case, let_q
+    h_r_imp = implies_intro h_r_to_or
+    # Combine
+    h_swap = or_elim h_in, h_q_imp, h_r_imp
+    h_imp = implies_intro h_swap
+    h_all = forall_intro h_imp
+    qed h_all
+
+proof distrib_and_over_or:
+    fix x
+    h_in = assume Q(x) & (R(x) | S(x))
+    h_q = and_elim_l h_in
+    h_or = and_elim_r h_in
+    # Case R(x): build Q&R, then or_intro_l
+    h_r_case = assume R(x)
+    h_qr = and_intro h_q, h_r_case
+    let_qs = let Q(x) & S(x)
+    h_left = or_intro_l h_qr, let_qs
+    h_r_imp = implies_intro h_left
+    # Case S(x): build Q&S, then or_intro_r
+    h_s_case = assume S(x)
+    h_qs = and_intro h_q, h_s_case
+    let_qr = let Q(x) & R(x)
+    h_right = or_intro_r let_qr, h_qs
+    h_s_imp = implies_intro h_right
+    # Combine
+    h_dist = or_elim h_or, h_r_imp, h_s_imp
+    h_imp = implies_intro h_dist
+    h_all = forall_intro h_imp
+    qed h_all
+
+proof iff_refl:
+    fix x
+    h_a = assume Q(x)
+    h_a_imp = implies_intro h_a
+    h_b = assume Q(x)
+    h_b_imp = implies_intro h_b
+    h_iff = iff_intro h_a_imp, h_b_imp
+    h_all = forall_intro h_iff
+    qed h_all
+
+proof contradiction_to_anything:
+    fix x
+    fix y
+    h_in = assume Q(x) & ~Q(x)
+    h_q = and_elim_l h_in
+    h_nq = and_elim_r h_in
+    h_bot = not_elim h_nq, h_q
+    target = let R(y)
+    h_r = bottom_elim h_bot, target
+    h_imp = implies_intro h_r
+    h_all_y = forall_intro h_imp
+    h_all_x = forall_intro h_all_y
+    qed h_all_x
+
+proof contrapositive_one_way:
+    fix x
+    h_qr = assume Q(x) -> R(x)
+    h_nr = assume ~R(x)
+    h_q = assume Q(x)
+    h_r = implies_elim h_qr, h_q
+    h_bot = not_elim h_nr, h_r
+    h_nq = not_intro h_bot
+    h_inner = implies_intro h_nq
+    h_outer = implies_intro h_inner
+    h_all = forall_intro h_outer
+    qed h_all
+
+proof forall_and_split:
+    h_in = assume (forall x. Q(x)) & (forall x. R(x))
+    h_all_q = and_elim_l h_in
+    h_all_r = and_elim_r h_in
+    fix z
+    h_qz = forall_elim h_all_q, z
+    h_rz = forall_elim h_all_r, z
+    h_qr = and_intro h_qz, h_rz
+    h_all_qr = forall_intro h_qr
+    h_imp = implies_intro h_all_qr
+    qed h_imp

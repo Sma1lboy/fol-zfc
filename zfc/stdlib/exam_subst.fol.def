@@ -1,0 +1,13 @@
+include "stdlib.fol.def"
+
+# Same theorem proved two ways:
+#   1. Using L1 primitive eq_subst (full replacement).
+#   2. Using L3 subst_schema with explicit lambda P.
+# Lambda P uses only schema variables / bound vars (no outer fixed vars)
+# so the .fol.lib serializer accepts the derived schema instance.
+
+axiom data_eq: forall x. forall y. eq(x, y)
+axiom data_q: forall x. Q(x)
+
+claim subst_kernel: forall x. forall y. Q(y)
+claim subst_stdlib: forall x. forall y. Q(y)

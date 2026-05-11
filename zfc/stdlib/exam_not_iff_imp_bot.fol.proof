@@ -1,0 +1,21 @@
+# ~A -> (A -> _|_) — direct from not_elim
+proof not_to_imp_bot:
+    fix x
+    h_neg = assume ~Q(x)
+    h_a = assume Q(x)
+    h_bot = not_elim h_neg, h_a
+    h_inner = implies_intro h_bot         # Q(x) -> _|_
+    h_outer = implies_intro h_inner       # ~Q(x) -> (Q(x) -> _|_)
+    h_all = forall_intro h_outer
+    qed h_all
+
+# (A -> _|_) -> ~A — via not_intro
+proof imp_bot_to_not:
+    fix x
+    h_imp = assume Q(x) -> _|_
+    h_a = assume Q(x)
+    h_bot = implies_elim h_imp, h_a
+    h_neg = not_intro h_bot               # ~Q(x)
+    h_outer = implies_intro h_neg         # (Q(x) -> _|_) -> ~Q(x)
+    h_all = forall_intro h_outer
+    qed h_all

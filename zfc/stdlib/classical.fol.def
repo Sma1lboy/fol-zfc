@@ -1,0 +1,5 @@
+include "stdlib.fol.def"
+
+# Layer 2: the single classical axiom.
+# Every classical proof should reduce to use of `em` (possibly via L3 lemmas).
+axiom schema em [P]: P | ~P

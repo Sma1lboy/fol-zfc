@@ -153,12 +153,52 @@ FolLibrary::DeltaData FolLibrary::collect_delta_data(
         }
     });
 
-    // Walk formula trees from sentence roots and schema bodies to find reachable formulas
+    // Walk formula trees from sentence roots and schema bodies to find reachable formulas.
+    //
+    // Skip any formula that (transitively) contains a FixedVar. These are
+    // transient derivation byproducts — produced by schema_inst when the
+    // lambda body refers to an outer fixed variable — and have no meaningful
+    // cross-library identity (the FixedVar is bound to a scope in the proof
+    // that doesn't exist outside this compilation unit). Persisting them
+    // would force write_term to throw "FixedVar in stored formula".
     std::unordered_set<size_t> reachable_formula_ids;
+    std::unordered_map<size_t, bool> contains_fixed_cache;
+    std::function<bool(FormulaHandle)> contains_fixed = [&](FormulaHandle h) -> bool {
+        if (!h.valid()) return false;
+        size_t id = handle_id(h);
+        auto it = contains_fixed_cache.find(id);
+        if (it != contains_fixed_cache.end()) return it->second;
+        contains_fixed_cache[id] = false;  // tentative, prevents infinite recursion on cycles
+        bool result = false;
+        const Formula& f = h.get();
+        if (f.is_compound()) {
+            result = contains_fixed(f.as_compound().left) ||
+                     contains_fixed(f.as_compound().right);
+        } else if (f.is_quantified()) {
+            result = contains_fixed(f.as_quantified().body);
+        } else if (f.is_predicate()) {
+            for (const auto& t : f.as_predicate().args()) {
+                if (t.is_fixed()) { result = true; break; }
+                if (t.is_description() && contains_fixed(t.as_description().body)) {
+                    result = true; break;
+                }
+            }
+        } else if (f.is_schema_var()) {
+            for (const auto& t : f.as_schema_var().args) {
+                if (t.is_fixed()) { result = true; break; }
+                if (t.is_description() && contains_fixed(t.as_description().body)) {
+                    result = true; break;
+                }
+            }
+        }
+        contains_fixed_cache[id] = result;
+        return result;
+    };
     std::function<void(FormulaHandle)> collect_reachable = [&](FormulaHandle h) {
         if (!h.valid()) return;
         size_t id = handle_id(h);
         if (reachable_formula_ids.count(id)) return;
+        if (contains_fixed(h)) return;  // skip transient FixedVar-containing formulas
         reachable_formula_ids.insert(id);
 
         const Formula& f = h.get();

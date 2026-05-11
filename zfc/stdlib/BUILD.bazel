@@ -1,0 +1,49 @@
+load("//build:fol.bzl", "fol_library", "fol_proof")
+
+fol_proof(
+    name = "stdlib",
+    header = "stdlib.fol.def",
+    proof = "stdlib.fol.proof",
+    visibility = ["//visibility:public"],
+)
+
+fol_proof(
+    name = "exam_subst",
+    header = "exam_subst.fol.def",
+    proof = "exam_subst.fol.proof",
+    deps = [":stdlib"],
+)
+
+fol_library(
+    name = "classical",
+    header = "classical.fol.def",
+    deps = [":stdlib"],
+    visibility = ["//visibility:public"],
+)
+
+fol_proof(
+    name = "exam_classical",
+    header = "exam_classical.fol.def",
+    proof = "exam_classical.fol.proof",
+    deps = [":classical"],
+)
+
+fol_proof(
+    name = "exam_not_iff_imp_bot",
+    header = "exam_not_iff_imp_bot.fol.def",
+    proof = "exam_not_iff_imp_bot.fol.proof",
+    deps = [":stdlib"],
+)
+
+fol_proof(
+    name = "exam_constructive_core",
+    header = "exam_constructive_core.fol.def",
+    proof = "exam_constructive_core.fol.proof",
+)
+
+fol_proof(
+    name = "exam_subst_fixedvar",
+    header = "exam_subst_fixedvar.fol.def",
+    proof = "exam_subst_fixedvar.fol.proof",
+    deps = [":stdlib"],
+)

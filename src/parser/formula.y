@@ -107,6 +107,10 @@ statement
         $$ = ASTNode::make_schema_stmt(*$2, $4, $7);
         delete $2;
     }
+    | AXIOM SCHEMA IDENTIFIER LBRACKET schema_var_list RBRACKET COLON formula {
+        $$ = ASTNode::make_axiom_schema_stmt(*$3, $5, $8);
+        delete $3;
+    }
     | proof_block { $$ = $1; }
     | INCLUDE STRING_LITERAL {
         $$ = ASTNode::make_include(*$2);

@@ -1,0 +1,10 @@
+include "stdlib.fol.def"
+
+# Reproduce the FixedVar serialization limit:
+# lambda body in schema_inst references an outer fixed var.
+axiom data_eq: forall x. forall y. eq(x, y)
+axiom data_q: forall x. forall s. R(x, s)
+
+# Note: the *claim* is closed (no free vars). The fixed-var only
+# appears in the derived schema-instance during proof execution.
+claim subst_with_fixed: forall x. forall y. forall s. R(y, s)

@@ -1,0 +1,33 @@
+include "axioms.fol.def"
+
+# ============================================================
+# iota_body_cong — iota body congruence under member-wise iff.
+#
+# Ported from the principled substitution redesign (isa2fol's
+# feature/ext-subst-redesign, rs/docs/elem_first_subst/iota_body_cong.*).
+#
+# This is the SECOND admitted foundation axiom of the elem_first_subst
+# design (the first being `elem_first_subst` in eq_congruence.fol.def).
+#
+# fol-zfc deliberately omits the iota description principle from its
+# kernel. The kernel's `iota_elim` introduces a fresh iota term from an
+# existential but gives no way to relate two iota terms whose bodies are
+# member-wise equivalent. When substitution descends into an iota body
+# (eq(a,b) inside `(iota _v. P(a, _v))`), structural induction yields the
+# member-wise iff `forall _v. (P(a,_v) <-> P(b,_v))`, but lifting that to
+# `eq((iota _v. P(a,_v)), (iota _v. P(b,_v)))` needs either iota
+# description or this congruence axiom.
+#
+# SOUNDNESS: in any model where iota terms denote the canonical witness of
+# the body when one exists (the standard ZFC interpretation), this is a
+# tautology — both sides denote the same set. In models without a unique
+# witness both sides denote the same default set (kernel convention), so
+# the equality still holds. Admitting it is the smallest delta to the
+# foundation and matches the pattern of `elem_first_subst`.
+#
+# It is the principled alternative to admitting the full kernel `eq_subst`
+# rule for the iota-descent case.
+# ============================================================
+
+# Schema: P has arity 2 (one substituted arg, one body var).
+axiom schema iota_body_cong [P(2)]: forall a. forall b. ((forall _v. (P(a, _v) <-> P(b, _v))) -> eq((iota _v. P(a, _v)), (iota _v. P(b, _v))))
