@@ -54,6 +54,19 @@ axiom eq_elem_l: forall x. forall y. forall s. ((eq(x, y) & elem(x, s)) -> elem(
 claim eq_elem_r: forall x. forall s. forall t. ((eq(s, t) & elem(x, s)) -> elem(x, t))
 
 # ============================================================
+# Equality congruence for the pair predicate
+# ============================================================
+
+# pair is congruent in its first component argument:
+# rewriting a to c (when eq(a,c)) preserves pair.
+claim pair_cong_l: forall p. forall a. forall b. forall c.
+    ((eq(a, c) & pair(p, a, b)) -> pair(p, c, b))
+
+# pair is congruent in its second component argument.
+claim pair_cong_r: forall p. forall a. forall b. forall d.
+    ((eq(b, d) & pair(p, a, b)) -> pair(p, a, d))
+
+# ============================================================
 # Main Theorem: Ordered pairs are unambiguous
 # ============================================================
 

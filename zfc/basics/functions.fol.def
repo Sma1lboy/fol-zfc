@@ -46,6 +46,14 @@ claim func_unique: forall f. forall a. forall b. forall c.
 claim rel_elem_eq: forall f. forall a. forall b. forall c. forall d.
     ((rel_elem(f, a, b) & eq(a, c) & eq(b, d)) -> rel_elem(f, c, d))
 
+# rel_elem is congruent in its first argument (eq(a,c) rewrites a -> c)
+claim rel_elem_cong_l: forall f. forall a. forall b. forall c.
+    ((eq(a, c) & rel_elem(f, a, b)) -> rel_elem(f, c, b))
+
+# rel_elem is congruent in its second argument (eq(b,d) rewrites b -> d)
+claim rel_elem_cong_r: forall f. forall a. forall b. forall d.
+    ((eq(b, d) & rel_elem(f, a, b)) -> rel_elem(f, a, d))
+
 # rel_elem implies in_domain
 claim domain_elem: forall f. forall a. forall b.
     (rel_elem(f, a, b) -> in_domain(f, a))

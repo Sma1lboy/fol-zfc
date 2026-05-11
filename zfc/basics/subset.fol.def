@@ -21,6 +21,10 @@ claim subset_refl: forall a. subset(a, a)
 claim subset_trans: forall a. forall b. forall c.
     ((subset(a, b) & subset(b, c)) -> subset(a, c))
 
+# subset is congruent in its first argument (eq(a,c) rewrites a -> c)
+claim subset_cong_l: forall a. forall b. forall c.
+    ((eq(a, c) & subset(a, b)) -> subset(c, b))
+
 # Subset relation is antisymmetric (sets with same elements are equal)
 claim subset_antisym: forall a. forall b.
     ((subset(a, b) & subset(b, a)) -> eq(a, b))

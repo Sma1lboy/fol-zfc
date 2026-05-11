@@ -66,6 +66,84 @@ proof rel_elem_eq:
     h1 = forall_intro h2
     qed h1
 
+# Proof of rel_elem_cong_l: eq(a,c) & rel_elem(f,a,b) -> rel_elem(f,c,b).
+# Unfold rel_elem to a witnessed pair, rewrite the pair's first component
+# via pair_cong_l, re-fold.
+proof rel_elem_cong_l:
+    fix f
+    fix a
+    fix b
+    fix c
+    h = assume eq(a, c) & rel_elem(f, a, b)
+    h_eq_ac = and_elim_l h
+    h_rel = and_elim_r h
+    rdef = use rel_elem_def
+    rdef1 = forall_elim rdef, f
+    rdef2 = forall_elim rdef1, a
+    rdef3 = forall_elim rdef2, b
+    h_ex = iff_elim_l rdef3, h_rel
+    h_wit = exists_elim h_ex, w
+    h_pair_ab = and_elim_l h_wit
+    h_elem_wf = and_elim_r h_wit
+    # pair_cong_l: eq(a,c) & pair(w,a,b) -> pair(w,c,b)
+    pcl = use pair_cong_l
+    pcl1 = forall_elim pcl, w
+    pcl2 = forall_elim pcl1, a
+    pcl3 = forall_elim pcl2, b
+    pcl4 = forall_elim pcl3, c
+    h_pcl_conj = and_intro h_eq_ac, h_pair_ab
+    h_pair_cb = implies_elim pcl4, h_pcl_conj
+    h_conj = and_intro h_pair_cb, h_elem_wf
+    h_ex2 = exists_intro h_conj
+    rdef4 = forall_elim rdef, f
+    rdef5 = forall_elim rdef4, c
+    rdef6 = forall_elim rdef5, b
+    h_rel_cb = iff_elim_r rdef6, h_ex2
+    h_impl = implies_intro h_rel_cb
+    h4 = forall_intro h_impl
+    h3 = forall_intro h4
+    h2 = forall_intro h3
+    h1 = forall_intro h2
+    qed h1
+
+# Proof of rel_elem_cong_r: eq(b,d) & rel_elem(f,a,b) -> rel_elem(f,a,d).
+proof rel_elem_cong_r:
+    fix f
+    fix a
+    fix b
+    fix d
+    h = assume eq(b, d) & rel_elem(f, a, b)
+    h_eq_bd = and_elim_l h
+    h_rel = and_elim_r h
+    rdef = use rel_elem_def
+    rdef1 = forall_elim rdef, f
+    rdef2 = forall_elim rdef1, a
+    rdef3 = forall_elim rdef2, b
+    h_ex = iff_elim_l rdef3, h_rel
+    h_wit = exists_elim h_ex, w
+    h_pair_ab = and_elim_l h_wit
+    h_elem_wf = and_elim_r h_wit
+    # pair_cong_r: eq(b,d) & pair(w,a,b) -> pair(w,a,d)
+    pcr = use pair_cong_r
+    pcr1 = forall_elim pcr, w
+    pcr2 = forall_elim pcr1, a
+    pcr3 = forall_elim pcr2, b
+    pcr4 = forall_elim pcr3, d
+    h_pcr_conj = and_intro h_eq_bd, h_pair_ab
+    h_pair_ad = implies_elim pcr4, h_pcr_conj
+    h_conj = and_intro h_pair_ad, h_elem_wf
+    h_ex2 = exists_intro h_conj
+    rdef4 = forall_elim rdef, f
+    rdef5 = forall_elim rdef4, a
+    rdef6 = forall_elim rdef5, d
+    h_rel_ad = iff_elim_r rdef6, h_ex2
+    h_impl = implies_intro h_rel_ad
+    h4 = forall_intro h_impl
+    h3 = forall_intro h4
+    h2 = forall_intro h3
+    h1 = forall_intro h2
+    qed h1
+
 proof domain_elem:
     fix f
     fix a

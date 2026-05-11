@@ -50,6 +50,45 @@ proof subset_trans:
     h1 = forall_intro h2
     qed h1
 
+# Proof of subset_cong_l: eq(a,c) & subset(a,b) -> subset(c,b).
+# From eq(a,c), extensionality gives elem(x,a) <-> elem(x,c) for all x.
+# Chain elem(x,c) -> elem(x,a) -> elem(x,b), re-wrap as subset(c,b).
+proof subset_cong_l:
+    fix a
+    fix b
+    fix c
+    h = assume eq(a, c) & subset(a, b)
+    h_eq_ac = and_elim_l h
+    h_sub_ab = and_elim_r h
+    # Expand subset(a, b)
+    sdef = use subset_def
+    sdef_ab1 = forall_elim sdef, a
+    sdef_ab2 = forall_elim sdef_ab1, b
+    h_ab_mem = iff_elim_l sdef_ab2, h_sub_ab
+    # Extensionality on eq(a, c): forall z. (elem(z,a) <-> elem(z,c))
+    ext = use extensionality
+    ext1 = forall_elim ext, a
+    ext2 = forall_elim ext1, c
+    h_ac_mem = iff_elim_l ext2, h_eq_ac
+    # Build forall x. (elem(x,c) -> elem(x,b))
+    fix x
+    h_ac_x = forall_elim h_ac_mem, x
+    h_ab_x = forall_elim h_ab_mem, x
+    h_xc = assume elem(x, c)
+    h_xa = iff_elim_r h_ac_x, h_xc
+    h_xb = implies_elim h_ab_x, h_xa
+    h_cb_x = implies_intro h_xb
+    h_cb_all = forall_intro h_cb_x
+    # Re-wrap as subset(c, b)
+    sdef_cb1 = forall_elim sdef, c
+    sdef_cb2 = forall_elim sdef_cb1, b
+    h_sub_cb = iff_elim_r sdef_cb2, h_cb_all
+    h_impl = implies_intro h_sub_cb
+    h3 = forall_intro h_impl
+    h2 = forall_intro h3
+    h1 = forall_intro h2
+    qed h1
+
 # Proof of subset_antisym: expand both subsets to get both directions
 # of elem membership, build biconditional, apply extensionality.
 proof subset_antisym:

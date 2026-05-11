@@ -916,6 +916,344 @@ proof pair_injective:
     u1 = forall_intro u2
     qed u1
 
+# Proof of pair_cong_l: rewriting the first component a -> c (eq(a,c))
+# preserves pair. Expand pair_def for (p,a,b) and re-fold for (p,c,b).
+# The membership body differs only in eq(w,a) vs eq(w,c), and these are
+# equivalent for all w given eq(a,c) (eq_trans + eq_sym).
+proof pair_cong_l:
+    fix p
+    fix a
+    fix b
+    fix c
+    h = assume eq(a, c) & pair(p, a, b)
+    h_eq_ac = and_elim_l h
+    h_pair = and_elim_r h
+    # eq(c, a) for the backward direction
+    sym = use eq_sym_thm
+    sym1 = forall_elim sym, a
+    sym2 = forall_elim sym1, c
+    h_eq_ca = implies_elim sym2, h_eq_ac
+    trans = use eq_trans
+    # Expand pair(p, a, b)
+    pdef = use pair_def
+    pdef_a1 = forall_elim pdef, p
+    pdef_a2 = forall_elim pdef_a1, a
+    pdef_a3 = forall_elim pdef_a2, b
+    h_a_mem = iff_elim_l pdef_a3, h_pair
+    # Build membership body for (p, c, b)
+    fix z
+    h_z_a = forall_elim h_a_mem, z
+    # Forward: elem(z,p) -> D1_c(z) | D2_cb(z)
+    h_fwd_assume = assume elem(z, p)
+    h_disj_a = iff_elim_l h_z_a, h_fwd_assume
+    # case D1_a(z): forall w. (elem(w,z) <-> eq(w,a))
+    g_fwd_left = let forall w. (elem(w, z) <-> eq(w, c))
+    g_fwd_right = let forall w. (elem(w, z) <-> (eq(w, c) | eq(w, b)))
+    case_d1a = assume forall w. (elem(w, z) <-> eq(w, a))
+        fix w1
+        h_w1_a = forall_elim case_d1a, w1
+        # forward: elem(w1,z) -> eq(w1,c)
+        hf1 = assume elem(w1, z)
+        hf2 = iff_elim_l h_w1_a, hf1
+        tr1 = forall_elim trans, w1
+        tr2 = forall_elim tr1, a
+        tr3 = forall_elim tr2, c
+        hf3conj = and_intro hf2, h_eq_ac
+        hf3 = implies_elim tr3, hf3conj
+        hf_impl = implies_intro hf3
+        # backward: eq(w1,c) -> elem(w1,z)
+        hb1 = assume eq(w1, c)
+        trb1 = forall_elim trans, w1
+        trb2 = forall_elim trb1, c
+        trb3 = forall_elim trb2, a
+        hb2conj = and_intro hb1, h_eq_ca
+        hb3 = implies_elim trb3, hb2conj
+        hb4 = iff_elim_r h_w1_a, hb3
+        hb_impl = implies_intro hb4
+        h_w1_iff = iff_intro hf_impl, hb_impl
+        h_d1c = forall_intro h_w1_iff
+        g1 = or_intro_l h_d1c, g_fwd_right
+    impl_d1a = implies_intro g1
+    # case D2_ab(z): forall w. (elem(w,z) <-> (eq(w,a) | eq(w,b)))
+    case_d2a = assume forall w. (elem(w, z) <-> (eq(w, a) | eq(w, b)))
+        fix w2
+        h_w2_a = forall_elim case_d2a, w2
+        # forward: elem(w2,z) -> eq(w2,c) | eq(w2,b)
+        df1 = assume elem(w2, z)
+        df2 = iff_elim_l h_w2_a, df1
+        # df2: eq(w2,a) | eq(w2,b); map to eq(w2,c) | eq(w2,b)
+        dca1 = assume eq(w2, a)
+            dtr1 = forall_elim trans, w2
+            dtr2 = forall_elim dtr1, a
+            dtr3 = forall_elim dtr2, c
+            dca_conj = and_intro dca1, h_eq_ac
+            dca2 = implies_elim dtr3, dca_conj
+            dca_b = let eq(w2, b)
+            dca3 = or_intro_l dca2, dca_b
+        impl_dca = implies_intro dca3
+        dcb1 = assume eq(w2, b)
+            dcb_c = let eq(w2, c)
+            dcb2 = or_intro_r dcb_c, dcb1
+        impl_dcb = implies_intro dcb2
+        df3 = or_elim df2, impl_dca, impl_dcb
+        df_impl = implies_intro df3
+        # backward: eq(w2,c) | eq(w2,b) -> elem(w2,z)
+        db1 = assume eq(w2, c) | eq(w2, b)
+        dbca1 = assume eq(w2, c)
+            dbtr1 = forall_elim trans, w2
+            dbtr2 = forall_elim dbtr1, c
+            dbtr3 = forall_elim dbtr2, a
+            dbca_conj = and_intro dbca1, h_eq_ca
+            dbca2 = implies_elim dbtr3, dbca_conj
+            dbca_b = let eq(w2, b)
+            dbca3 = or_intro_l dbca2, dbca_b
+        impl_dbca = implies_intro dbca3
+        dbcb1 = assume eq(w2, b)
+            dbcb_a = let eq(w2, a)
+            dbcb2 = or_intro_r dbcb_a, dbcb1
+        impl_dbcb = implies_intro dbcb2
+        db_or = or_elim db1, impl_dbca, impl_dbcb
+        db_elem = iff_elim_r h_w2_a, db_or
+        db_impl = implies_intro db_elem
+        h_w2_iff = iff_intro df_impl, db_impl
+        h_d2cb = forall_intro h_w2_iff
+        g2 = or_intro_r g_fwd_left, h_d2cb
+    impl_d2a = implies_intro g2
+    h_disj_c = or_elim h_disj_a, impl_d1a, impl_d2a
+    h_fwd = implies_intro h_disj_c
+    # Backward: D1_c(z) | D2_cb(z) -> elem(z,p)
+    h_bwd_assume = assume (forall w. (elem(w, z) <-> eq(w, c))) | (forall w. (elem(w, z) <-> (eq(w, c) | eq(w, b))))
+    g_bwd_left = let forall w. (elem(w, z) <-> eq(w, a))
+    g_bwd_right = let forall w. (elem(w, z) <-> (eq(w, a) | eq(w, b)))
+    case_d1c = assume forall w. (elem(w, z) <-> eq(w, c))
+        fix w3
+        h_w3_c = forall_elim case_d1c, w3
+        # forward: elem(w3,z) -> eq(w3,a)
+        bf1 = assume elem(w3, z)
+        bf2 = iff_elim_l h_w3_c, bf1
+        btr1 = forall_elim trans, w3
+        btr2 = forall_elim btr1, c
+        btr3 = forall_elim btr2, a
+        bf3conj = and_intro bf2, h_eq_ca
+        bf3 = implies_elim btr3, bf3conj
+        bf_impl = implies_intro bf3
+        # backward: eq(w3,a) -> elem(w3,z)
+        bb1 = assume eq(w3, a)
+        bbtr1 = forall_elim trans, w3
+        bbtr2 = forall_elim bbtr1, a
+        bbtr3 = forall_elim bbtr2, c
+        bb2conj = and_intro bb1, h_eq_ac
+        bb3 = implies_elim bbtr3, bb2conj
+        bb4 = iff_elim_r h_w3_c, bb3
+        bb_impl = implies_intro bb4
+        h_w3_iff = iff_intro bf_impl, bb_impl
+        h_d1a_back = forall_intro h_w3_iff
+        bg1 = or_intro_l h_d1a_back, g_bwd_right
+    impl_d1c = implies_intro bg1
+    case_d2c = assume forall w. (elem(w, z) <-> (eq(w, c) | eq(w, b)))
+        fix w4
+        h_w4_c = forall_elim case_d2c, w4
+        # forward: elem(w4,z) -> eq(w4,a) | eq(w4,b)
+        cf1 = assume elem(w4, z)
+        cf2 = iff_elim_l h_w4_c, cf1
+        ccc1 = assume eq(w4, c)
+            ctr1 = forall_elim trans, w4
+            ctr2 = forall_elim ctr1, c
+            ctr3 = forall_elim ctr2, a
+            ccc_conj = and_intro ccc1, h_eq_ca
+            ccc2 = implies_elim ctr3, ccc_conj
+            ccc_b = let eq(w4, b)
+            ccc3 = or_intro_l ccc2, ccc_b
+        impl_ccc = implies_intro ccc3
+        ccb1 = assume eq(w4, b)
+            ccb_a = let eq(w4, a)
+            ccb2 = or_intro_r ccb_a, ccb1
+        impl_ccb = implies_intro ccb2
+        cf3 = or_elim cf2, impl_ccc, impl_ccb
+        cf_impl = implies_intro cf3
+        # backward: eq(w4,a) | eq(w4,b) -> elem(w4,z)
+        cb1 = assume eq(w4, a) | eq(w4, b)
+        cbca1 = assume eq(w4, a)
+            cbtr1 = forall_elim trans, w4
+            cbtr2 = forall_elim cbtr1, a
+            cbtr3 = forall_elim cbtr2, c
+            cbca_conj = and_intro cbca1, h_eq_ac
+            cbca2 = implies_elim cbtr3, cbca_conj
+            cbca_b = let eq(w4, b)
+            cbca3 = or_intro_l cbca2, cbca_b
+        impl_cbca = implies_intro cbca3
+        cbcb1 = assume eq(w4, b)
+            cbcb_c = let eq(w4, c)
+            cbcb2 = or_intro_r cbcb_c, cbcb1
+        impl_cbcb = implies_intro cbcb2
+        cb_or = or_elim cb1, impl_cbca, impl_cbcb
+        cb_elem = iff_elim_r h_w4_c, cb_or
+        cb_impl = implies_intro cb_elem
+        h_w4_iff = iff_intro cf_impl, cb_impl
+        h_d2ab_back = forall_intro h_w4_iff
+        cg2 = or_intro_r g_bwd_left, h_d2ab_back
+    impl_d2c = implies_intro cg2
+    h_disj_a_back = or_elim h_bwd_assume, impl_d1c, impl_d2c
+    h_elem_back = iff_elim_r h_z_a, h_disj_a_back
+    h_bwd = implies_intro h_elem_back
+    h_z_iff = iff_intro h_fwd, h_bwd
+    h_c_mem = forall_intro h_z_iff
+    # Re-fold into pair(p, c, b)
+    pdef_c1 = forall_elim pdef, p
+    pdef_c2 = forall_elim pdef_c1, c
+    pdef_c3 = forall_elim pdef_c2, b
+    h_pair_cb = iff_elim_r pdef_c3, h_c_mem
+    h_impl = implies_intro h_pair_cb
+    pcl4 = forall_intro h_impl
+    pcl3 = forall_intro pcl4
+    pcl2 = forall_intro pcl3
+    pcl1 = forall_intro pcl2
+    qed pcl1
+
+# Proof of pair_cong_r: rewriting the second component b -> d (eq(b,d))
+# preserves pair. Same structure as pair_cong_l, but only the doubleton
+# branch's eq(w,b) changes; the singleton branch eq(w,a) is unaffected.
+proof pair_cong_r:
+    fix p
+    fix a
+    fix b
+    fix d
+    h = assume eq(b, d) & pair(p, a, b)
+    h_eq_bd = and_elim_l h
+    h_pair = and_elim_r h
+    sym = use eq_sym_thm
+    sym1 = forall_elim sym, b
+    sym2 = forall_elim sym1, d
+    h_eq_db = implies_elim sym2, h_eq_bd
+    trans = use eq_trans
+    pdef = use pair_def
+    pdef_b1 = forall_elim pdef, p
+    pdef_b2 = forall_elim pdef_b1, a
+    pdef_b3 = forall_elim pdef_b2, b
+    h_b_mem = iff_elim_l pdef_b3, h_pair
+    fix z
+    h_z_b = forall_elim h_b_mem, z
+    # Forward: elem(z,p) -> D1_a(z) | D2_ad(z)
+    h_fwd_assume = assume elem(z, p)
+    h_disj_b = iff_elim_l h_z_b, h_fwd_assume
+    g_fwd_left = let forall w. (elem(w, z) <-> eq(w, a))
+    g_fwd_right = let forall w. (elem(w, z) <-> (eq(w, a) | eq(w, d)))
+    # case D1_a(z): unchanged by b->d
+    case_d1 = assume forall w. (elem(w, z) <-> eq(w, a))
+        g1 = or_intro_l case_d1, g_fwd_right
+    impl_d1 = implies_intro g1
+    # case D2_ab(z): rewrite eq(w,b) -> eq(w,d)
+    case_d2 = assume forall w. (elem(w, z) <-> (eq(w, a) | eq(w, b)))
+        fix w1
+        h_w1_b = forall_elim case_d2, w1
+        # forward: elem(w1,z) -> eq(w1,a) | eq(w1,d)
+        df1 = assume elem(w1, z)
+        df2 = iff_elim_l h_w1_b, df1
+        dfa1 = assume eq(w1, a)
+            dfa_d = let eq(w1, d)
+            dfa2 = or_intro_l dfa1, dfa_d
+        impl_dfa = implies_intro dfa2
+        dfb1 = assume eq(w1, b)
+            dtr1 = forall_elim trans, w1
+            dtr2 = forall_elim dtr1, b
+            dtr3 = forall_elim dtr2, d
+            dfb_conj = and_intro dfb1, h_eq_bd
+            dfb2 = implies_elim dtr3, dfb_conj
+            dfb_a = let eq(w1, a)
+            dfb3 = or_intro_r dfb_a, dfb2
+        impl_dfb = implies_intro dfb3
+        df3 = or_elim df2, impl_dfa, impl_dfb
+        df_impl = implies_intro df3
+        # backward: eq(w1,a) | eq(w1,d) -> elem(w1,z)
+        db1 = assume eq(w1, a) | eq(w1, d)
+        dba1 = assume eq(w1, a)
+            dba_b = let eq(w1, b)
+            dba2 = or_intro_l dba1, dba_b
+        impl_dba = implies_intro dba2
+        dbd1 = assume eq(w1, d)
+            dbtr1 = forall_elim trans, w1
+            dbtr2 = forall_elim dbtr1, d
+            dbtr3 = forall_elim dbtr2, b
+            dbd_conj = and_intro dbd1, h_eq_db
+            dbd2 = implies_elim dbtr3, dbd_conj
+            dbd_a = let eq(w1, a)
+            dbd3 = or_intro_r dbd_a, dbd2
+        impl_dbd = implies_intro dbd3
+        db_or = or_elim db1, impl_dba, impl_dbd
+        db_elem = iff_elim_r h_w1_b, db_or
+        db_impl = implies_intro db_elem
+        h_w1_iff = iff_intro df_impl, db_impl
+        h_d2ad = forall_intro h_w1_iff
+        g2 = or_intro_r g_fwd_left, h_d2ad
+    impl_d2 = implies_intro g2
+    h_disj_d = or_elim h_disj_b, impl_d1, impl_d2
+    h_fwd = implies_intro h_disj_d
+    # Backward: D1_a(z) | D2_ad(z) -> elem(z,p)
+    h_bwd_assume = assume (forall w. (elem(w, z) <-> eq(w, a))) | (forall w. (elem(w, z) <-> (eq(w, a) | eq(w, d))))
+    g_bwd_left = let forall w. (elem(w, z) <-> eq(w, a))
+    g_bwd_right = let forall w. (elem(w, z) <-> (eq(w, a) | eq(w, b)))
+    case_d1c = assume forall w. (elem(w, z) <-> eq(w, a))
+        bg1 = or_intro_l case_d1c, g_bwd_right
+    impl_d1c = implies_intro bg1
+    case_d2c = assume forall w. (elem(w, z) <-> (eq(w, a) | eq(w, d)))
+        fix w2
+        h_w2_d = forall_elim case_d2c, w2
+        # forward: elem(w2,z) -> eq(w2,a) | eq(w2,b)
+        cf1 = assume elem(w2, z)
+        cf2 = iff_elim_l h_w2_d, cf1
+        cfa1 = assume eq(w2, a)
+            cfa_b = let eq(w2, b)
+            cfa2 = or_intro_l cfa1, cfa_b
+        impl_cfa = implies_intro cfa2
+        cfd1 = assume eq(w2, d)
+            ctr1 = forall_elim trans, w2
+            ctr2 = forall_elim ctr1, d
+            ctr3 = forall_elim ctr2, b
+            cfd_conj = and_intro cfd1, h_eq_db
+            cfd2 = implies_elim ctr3, cfd_conj
+            cfd_a = let eq(w2, a)
+            cfd3 = or_intro_r cfd_a, cfd2
+        impl_cfd = implies_intro cfd3
+        cf3 = or_elim cf2, impl_cfa, impl_cfd
+        cf_impl = implies_intro cf3
+        # backward: eq(w2,a) | eq(w2,b) -> elem(w2,z)
+        cb1 = assume eq(w2, a) | eq(w2, b)
+        cba1 = assume eq(w2, a)
+            cba_d = let eq(w2, d)
+            cba2 = or_intro_l cba1, cba_d
+        impl_cba = implies_intro cba2
+        cbb1 = assume eq(w2, b)
+            cbtr1 = forall_elim trans, w2
+            cbtr2 = forall_elim cbtr1, b
+            cbtr3 = forall_elim cbtr2, d
+            cbb_conj = and_intro cbb1, h_eq_bd
+            cbb2 = implies_elim cbtr3, cbb_conj
+            cbb_a = let eq(w2, a)
+            cbb3 = or_intro_r cbb_a, cbb2
+        impl_cbb = implies_intro cbb3
+        cb_or = or_elim cb1, impl_cba, impl_cbb
+        cb_elem = iff_elim_r h_w2_d, cb_or
+        cb_impl = implies_intro cb_elem
+        h_w2_iff = iff_intro cf_impl, cb_impl
+        h_d2ab_back = forall_intro h_w2_iff
+        cg2 = or_intro_r g_bwd_left, h_d2ab_back
+    impl_d2c = implies_intro cg2
+    h_disj_b_back = or_elim h_bwd_assume, impl_d1c, impl_d2c
+    h_elem_back = iff_elim_r h_z_b, h_disj_b_back
+    h_bwd = implies_intro h_elem_back
+    h_z_iff = iff_intro h_fwd, h_bwd
+    h_d_mem = forall_intro h_z_iff
+    pdef_d1 = forall_elim pdef, p
+    pdef_d2 = forall_elim pdef_d1, a
+    pdef_d3 = forall_elim pdef_d2, d
+    h_pair_ad = iff_elim_r pdef_d3, h_d_mem
+    h_impl = implies_intro h_pair_ad
+    pcr4 = forall_intro h_impl
+    pcr3 = forall_intro pcr4
+    pcr2 = forall_intro pcr3
+    pcr1 = forall_intro pcr2
+    qed pcr1
+
 # Proof of pair_unique: Two pairs with same components are equal sets.
 # Both pair(p,a,b) and pair(q,a,b) give the same membership condition
 # (D1_a | D2_ab), so forall z. (elem(z,p) <-> elem(z,q)), then extensionality.

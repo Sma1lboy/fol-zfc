@@ -355,7 +355,12 @@ proof wf_no_self_loop:
     sym1 = forall_elim sym, z
     sym2 = forall_elim sym1, a
     h_az = implies_elim sym2, h_za
-    h_zx = eq_subst h_az, h_ax
+    _wf1_eel = use eq_elem_l
+    _wf1_u1 = forall_elim _wf1_eel, a
+    _wf1_u2 = forall_elim _wf1_u1, z
+    _wf1_u3 = forall_elim _wf1_u2, x
+    _wf1_c = and_intro h_az, h_ax
+    h_zx = implies_elim _wf1_u3, _wf1_c
     h_impl_z = implies_intro h_zx
     h_all_z = forall_intro h_impl_z
     h_sub_sx = iff_elim_r sub2, h_all_z
@@ -384,8 +389,35 @@ proof wf_no_self_loop:
     # From singleton: eq(z0, a)
     h_z0_iff = forall_elim h_sing_body, z0
     h_z0a = iff_elim_l h_z0_iff, h_z0s
-    # eq_subst: replace z0 with a in h_univ
-    h_univ_a = eq_subst h_z0a, h_univ
+    # Rewrite z0 -> a inside h_univ via rel_elem congruence (rel_elem_eq).
+    # h_univ: forall y. ((elem(y, x) & rel_elem(r, y, z0)) -> ~elem(y, s))
+    # Need eq(a, z0) from eq(z0, a).
+    _wf2_sym = use eq_sym_thm
+    _wf2_sym1 = forall_elim _wf2_sym, z0
+    _wf2_sym2 = forall_elim _wf2_sym1, a
+    _wf2_az0 = implies_elim _wf2_sym2, h_z0a
+    _wf2_re = use rel_elem_eq
+    _wf2_refl = use eq_refl
+    fix yc
+    _wf2_prem = assume elem(yc, x) & rel_elem(r, yc, a)
+    _wf2_yc_x = and_elim_l _wf2_prem
+    _wf2_re_ya = and_elim_r _wf2_prem
+    # rel_elem_eq: (rel_elem(r,yc,a) & eq(yc,yc) & eq(a,z0)) -> rel_elem(r,yc,z0)
+    _wf2_re1 = forall_elim _wf2_re, r
+    _wf2_re2 = forall_elim _wf2_re1, yc
+    _wf2_re3 = forall_elim _wf2_re2, a
+    _wf2_re4 = forall_elim _wf2_re3, yc
+    _wf2_re5 = forall_elim _wf2_re4, z0
+    _wf2_refl_yc = forall_elim _wf2_refl, yc
+    _wf2_re_c1 = and_intro _wf2_re_ya, _wf2_refl_yc
+    _wf2_re_c2 = and_intro _wf2_re_c1, _wf2_az0
+    _wf2_re_yz0 = implies_elim _wf2_re5, _wf2_re_c2
+    # Rebuild the original premise of h_univ's body and apply it.
+    _wf2_univ_y = forall_elim h_univ, yc
+    _wf2_orig_prem = and_intro _wf2_yc_x, _wf2_re_yz0
+    _wf2_not_ys = implies_elim _wf2_univ_y, _wf2_orig_prem
+    _wf2_impl = implies_intro _wf2_not_ys
+    h_univ_a = forall_intro _wf2_impl
     # h_univ_a: forall y. ((elem(y, x) & rel_elem(r, y, a)) -> ~elem(y, s))
     h_ua = forall_elim h_univ_a, a
     h_prem_a = and_intro h_ax, h_raa
