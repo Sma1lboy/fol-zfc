@@ -312,14 +312,24 @@ proof binary_union_exists:
 
     # Case eq(wy, a): elem(x, wy) -> elem(x, a) via eq_subst
     h_eq_wy_a = assume eq(wy, a)
-    h_x_in_a = eq_subst h_eq_wy_a, h_x_in_wy
+    _eerBa = use eq_elem_r
+    _eerBa1 = forall_elim _eerBa, x
+    _eerBa2 = forall_elim _eerBa1, wy
+    _eerBa3 = forall_elim _eerBa2, a
+    _conjBa = and_intro h_eq_wy_a, h_x_in_wy
+    h_x_in_a = implies_elim _eerBa3, _conjBa
     d_xb = let elem(x, b)
     h_xa_or = or_intro_l h_x_in_a, d_xb
     h_case_a = implies_intro h_xa_or
 
     # Case eq(wy, b): elem(x, wy) -> elem(x, b) via eq_subst
     h_eq_wy_b = assume eq(wy, b)
-    h_x_in_b = eq_subst h_eq_wy_b, h_x_in_wy
+    _eerBb = use eq_elem_r
+    _eerBb1 = forall_elim _eerBb, x
+    _eerBb2 = forall_elim _eerBb1, wy
+    _eerBb3 = forall_elim _eerBb2, b
+    _conjBb = and_intro h_eq_wy_b, h_x_in_wy
+    h_x_in_b = implies_elim _eerBb3, _conjBb
     d_xa = let elem(x, a)
     h_xb_or = or_intro_r d_xa, h_x_in_b
     h_case_b = implies_intro h_xb_or
