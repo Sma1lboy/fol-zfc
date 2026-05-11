@@ -61,8 +61,8 @@ constructive set without changing what natural deduction means.
 ### Equality
 | Rule | Status |
 |------|--------|
-| `eq_subst` | **Slated for removal — superseded by the eq_congruence design.** The C++ rule does blind full-replacement of every occurrence of a term. The principled replacement is now in `zfc/basics/eq_congruence.fol.def`: substitutivity of `eq` is grounded in the `extensionality` axiom plus **one** explicit congruence axiom `elem_first_subst` (first-position `elem`, provably not derivable from extensionality alone). See "Equality congruence" section below. The earlier claim that `eq_subst` "must stay as the ground" was **wrong**: substitution does not need a kernel rule, it needs extensionality + one minimal axiom. |
-| `eq_sym` | **Already derived** — `eq_sym_thm` in `zfc/basics/ordered_pair.fol.proof` is a pure extensionality proof (zero `eq_subst`). The `eq_sym` C++ kernel rule is therefore redundant. |
+| `eq_subst` | **REMOVED from the C++ kernel.** The rule did blind full-replacement of every occurrence of a term. All 32 corpus uses were migrated to congruence lemmas; the rule, its grammar, and its runtime dispatch are deleted. Substitutivity of `eq` is now grounded in `extensionality` + the `eq_elem_l` axiom (first-position `elem`, not derivable from extensionality) + derived congruence lemmas. |
+| `eq_sym` | **REMOVED from the C++ kernel.** `eq_sym_thm` (in `ordered_pair.fol.proof`) is a pure extensionality proof; the C++ `eq_sym` rule was redundant and is deleted. |
 
 ## Layer 2 — Classical Extension
 
