@@ -45,10 +45,22 @@ proof rel_elem_eq:
     # h_wit: pair(w, a, b) & elem(w, f)
     h_pair_ab = and_elim_l h_wit
     h_elem_wf = and_elim_r h_wit
-    # eq_subst: eq(a, c), pair(w, a, b) => pair(w, c, b)
-    h_pair_cb = eq_subst h_eq_ac, h_pair_ab
-    # eq_subst: eq(b, d), pair(w, c, b) => pair(w, c, d)
-    h_pair_cd = eq_subst h_eq_bd, h_pair_cb
+    # pair_cong_l: eq(a,c) & pair(w,a,b) -> pair(w,c,b)
+    _re_pcl1 = use pair_cong_l
+    _re_pcl2 = forall_elim _re_pcl1, w
+    _re_pcl3 = forall_elim _re_pcl2, a
+    _re_pcl4 = forall_elim _re_pcl3, b
+    _re_pcl5 = forall_elim _re_pcl4, c
+    _re_pcl_conj = and_intro h_eq_ac, h_pair_ab
+    h_pair_cb = implies_elim _re_pcl5, _re_pcl_conj
+    # pair_cong_r: eq(b,d) & pair(w,c,b) -> pair(w,c,d)
+    _re_pcr1 = use pair_cong_r
+    _re_pcr2 = forall_elim _re_pcr1, w
+    _re_pcr3 = forall_elim _re_pcr2, c
+    _re_pcr4 = forall_elim _re_pcr3, b
+    _re_pcr5 = forall_elim _re_pcr4, d
+    _re_pcr_conj = and_intro h_eq_bd, h_pair_cb
+    h_pair_cd = implies_elim _re_pcr5, _re_pcr_conj
     # Rebuild: pair(w, c, d) & elem(w, f)
     h_conj = and_intro h_pair_cd, h_elem_wf
     # exists_intro to get exists p. (pair(p, c, d) & elem(p, f))

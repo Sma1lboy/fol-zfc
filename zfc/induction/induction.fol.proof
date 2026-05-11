@@ -760,8 +760,13 @@ proof not_closed_not_subset:
     h_fu_p1 = and_intro h_func, h_rel
     h_fu_prem = and_intro h_fu_p1, h_rel2
     h_eq = implies_elim fu4, h_fu_prem
-    # eq_subst: subset(fc, c) -> subset(fc2, c)
-    h_sub2 = eq_subst h_eq, h_sub
+    # congruence: eq(fc,fc2) & subset(fc,c) -> subset(fc2,c)
+    _ncs1 = use subset_cong_l
+    _ncs2 = forall_elim _ncs1, fc
+    _ncs3 = forall_elim _ncs2, c
+    _ncs4 = forall_elim _ncs3, fc2
+    _ncs5 = and_intro h_eq, h_sub
+    h_sub2 = implies_elim _ncs4, _ncs5
     h_impl2 = implies_intro h_sub2
     h_all2 = forall_intro h_impl2
     h_closed = iff_elim_r cdef2, h_all2

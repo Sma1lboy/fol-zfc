@@ -104,8 +104,13 @@ proof id_func_from_to:
     h_cond2 = iff_elim_l h_vab2, h_rel
     h_va_x = and_elim_l h_cond2
     h_eq_ab = and_elim_r h_cond2
-    # elem(va, x) and eq(va, vb) -> elem(vb, x) via eq_subst
-    h_vb_x = eq_subst h_eq_ab, h_va_x
+    # elem(va, x) and eq(va, vb) -> elem(vb, x) via eq_elem_l
+    _id1a = use eq_elem_l
+    _id1b = forall_elim _id1a, va
+    _id1c = forall_elim _id1b, vb
+    _id1d = forall_elim _id1c, x
+    _id1e = and_intro h_eq_ab, h_va_x
+    h_vb_x = implies_elim _id1d, _id1e
     h_rng_impl = implies_intro h_vb_x
     h_rng_b = forall_intro h_rng_impl
     h_rng_a = forall_intro h_rng_b
@@ -206,7 +211,12 @@ proof id_func_bijective:
     sym1 = forall_elim sym, w
     sym2 = forall_elim sym1, b
     h_bw = implies_elim sym2, h_wb
-    h_wx = eq_subst h_bw, h_bx
+    _id2a = use eq_elem_l
+    _id2b = forall_elim _id2a, b
+    _id2c = forall_elim _id2b, w
+    _id2d = forall_elim _id2c, x
+    _id2e = and_intro h_bw, h_bx
+    h_wx = implies_elim _id2d, _id2e
     # Get rel_elem(i, w, b) from id_func_def: elem(w, x) & eq(w, b)
     h_wb_inst = forall_elim h_body, w
     h_wb_inst2 = forall_elim h_wb_inst, b
@@ -291,7 +301,13 @@ proof compose_id_right:
     sym1 = forall_elim sym, a
     sym2 = forall_elim sym1, wb
     h_eq_wba = implies_elim sym2, h_eq_awb
-    h_fac = eq_subst h_eq_wba, h_f_wbc
+    _id3a = use rel_elem_cong_l
+    _id3b = forall_elim _id3a, f
+    _id3c = forall_elim _id3b, wb
+    _id3d = forall_elim _id3c, c
+    _id3e = forall_elim _id3d, a
+    _id3f = and_intro h_eq_wba, h_f_wbc
+    h_fac = implies_elim _id3e, _id3f
     h_close_wb = exists_intro h_fac
     h_fwd = implies_intro h_close_wb
     # Backward: rel_elem(f, a, c) -> rel_elem(h, a, c)
@@ -323,7 +339,13 @@ proof compose_id_right:
     h_id_cond2 = and_intro h_ax, h_aw
     h_rel_id = iff_elim_r h_id_inst4, h_id_cond2
     # Build rel_elem(f, w, c)
-    h_fwc = eq_subst h_aw, h_fac2
+    _id4a = use rel_elem_cong_l
+    _id4b = forall_elim _id4a, f
+    _id4c = forall_elim _id4b, a
+    _id4d = forall_elim _id4c, c
+    _id4e = forall_elim _id4d, w
+    _id4f = and_intro h_aw, h_fac2
+    h_fwc = implies_elim _id4e, _id4f
     # Conjunction + existential
     h_conj = and_intro h_rel_id, h_fwc
     h_ex2 = exists_intro h_conj, w
@@ -387,8 +409,14 @@ proof compose_id_left:
     h_id_inst2 = forall_elim h_id_inst, c
     h_id_cond = iff_elim_l h_id_inst2, h_id_wbc
     h_eq_wbc = and_elim_r h_id_cond
-    # eq_subst: eq(wb, c), rel_elem(f, a, wb) -> rel_elem(f, a, c)
-    h_fac = eq_subst h_eq_wbc, h_f_awb
+    # rel_elem_cong_r: eq(wb, c), rel_elem(f, a, wb) -> rel_elem(f, a, c)
+    _id5a = use rel_elem_cong_r
+    _id5b = forall_elim _id5a, f
+    _id5c = forall_elim _id5b, a
+    _id5d = forall_elim _id5c, wb
+    _id5e = forall_elim _id5d, c
+    _id5f = and_intro h_eq_wbc, h_f_awb
+    h_fac = implies_elim _id5e, _id5f
     h_close_wb = exists_intro h_fac
     h_fwd = implies_intro h_close_wb
     # Backward: rel_elem(f, a, c) -> rel_elem(h, a, c)
@@ -409,9 +437,20 @@ proof compose_id_left:
     sym2 = forall_elim sym1, c
     h_cw = implies_elim sym2, h_wc
     # Build rel_elem(f, a, w)
-    h_faw = eq_subst h_cw, h_fac2
+    _id6a = use rel_elem_cong_r
+    _id6b = forall_elim _id6a, f
+    _id6c = forall_elim _id6b, a
+    _id6d = forall_elim _id6c, c
+    _id6e = forall_elim _id6d, w
+    _id6f = and_intro h_cw, h_fac2
+    h_faw = implies_elim _id6e, _id6f
     # Build elem(w, y)
-    h_wy = eq_subst h_cw, h_cy
+    _id7a = use eq_elem_l
+    _id7b = forall_elim _id7a, c
+    _id7c = forall_elim _id7b, w
+    _id7d = forall_elim _id7c, y
+    _id7e = and_intro h_cw, h_cy
+    h_wy = implies_elim _id7d, _id7e
     # Build rel_elem(id, w, c)
     h_id_inst3 = forall_elim h_idbody, w
     h_id_inst4 = forall_elim h_id_inst3, c
