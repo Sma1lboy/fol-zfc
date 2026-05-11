@@ -149,10 +149,6 @@ public:
     FormulaResult exists_elim(FormulaHandle const& formula);
     std::optional<Term> last_witness() const { return stack_.last_witness_var(); }
 
-    // ========== Equality ==========
-    FormulaResult eq_subst(FormulaHandle const& eq_formula, FormulaHandle const& target);
-    FormulaResult eq_sym(FormulaHandle const& eq_formula);
-
     // ========== Schema Instantiation ==========
     FormulaResult schema_inst(const SchemaDefinition& schema,
                               const std::vector<SchemaBind>& bindings);

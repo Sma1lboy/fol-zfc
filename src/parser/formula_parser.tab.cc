@@ -151,44 +151,42 @@ enum yysymbol_kind_t
   YYSYMBOL_EXISTS_ELIM = 46,               /* EXISTS_ELIM  */
   YYSYMBOL_DOUBLE_NEG_ELIM = 47,           /* DOUBLE_NEG_ELIM  */
   YYSYMBOL_EXCLUDED_MIDDLE = 48,           /* EXCLUDED_MIDDLE  */
-  YYSYMBOL_EQ_SUBST = 49,                  /* EQ_SUBST  */
-  YYSYMBOL_EQ_SYM = 50,                    /* EQ_SYM  */
-  YYSYMBOL_IOTA_ELIM = 51,                 /* IOTA_ELIM  */
-  YYSYMBOL_IOTA = 52,                      /* IOTA  */
-  YYSYMBOL_UNPROVED = 53,                  /* UNPROVED  */
-  YYSYMBOL_SCHEMA = 54,                    /* SCHEMA  */
-  YYSYMBOL_SCHEMA_INST = 55,               /* SCHEMA_INST  */
-  YYSYMBOL_LBRACKET = 56,                  /* LBRACKET  */
-  YYSYMBOL_RBRACKET = 57,                  /* RBRACKET  */
-  YYSYMBOL_LBRACE = 58,                    /* LBRACE  */
-  YYSYMBOL_RBRACE = 59,                    /* RBRACE  */
-  YYSYMBOL_BACKSLASH = 60,                 /* BACKSLASH  */
-  YYSYMBOL_NUMBER = 61,                    /* NUMBER  */
-  YYSYMBOL_YYACCEPT = 62,                  /* $accept  */
-  YYSYMBOL_input = 63,                     /* input  */
-  YYSYMBOL_statement_list = 64,            /* statement_list  */
-  YYSYMBOL_statement = 65,                 /* statement  */
-  YYSYMBOL_formula = 66,                   /* formula  */
-  YYSYMBOL_iff_formula = 67,               /* iff_formula  */
-  YYSYMBOL_implies_formula = 68,           /* implies_formula  */
-  YYSYMBOL_or_formula = 69,                /* or_formula  */
-  YYSYMBOL_and_formula = 70,               /* and_formula  */
-  YYSYMBOL_unary_formula = 71,             /* unary_formula  */
-  YYSYMBOL_atom = 72,                      /* atom  */
-  YYSYMBOL_predicate = 73,                 /* predicate  */
-  YYSYMBOL_term_list = 74,                 /* term_list  */
-  YYSYMBOL_term = 75,                      /* term  */
-  YYSYMBOL_proof_block = 76,               /* proof_block  */
-  YYSYMBOL_unproved_deps = 77,             /* unproved_deps  */
-  YYSYMBOL_proof_step_list = 78,           /* proof_step_list  */
-  YYSYMBOL_proof_step = 79,                /* proof_step  */
-  YYSYMBOL_rule_call = 80,                 /* rule_call  */
-  YYSYMBOL_id_list = 81,                   /* id_list  */
-  YYSYMBOL_schema_binding_list = 82,       /* schema_binding_list  */
-  YYSYMBOL_schema_var_list = 83,           /* schema_var_list  */
-  YYSYMBOL_schema_var_decl = 84,           /* schema_var_decl  */
-  YYSYMBOL_schema_binding = 85,            /* schema_binding  */
-  YYSYMBOL_lambda_params = 86              /* lambda_params  */
+  YYSYMBOL_IOTA_ELIM = 49,                 /* IOTA_ELIM  */
+  YYSYMBOL_IOTA = 50,                      /* IOTA  */
+  YYSYMBOL_UNPROVED = 51,                  /* UNPROVED  */
+  YYSYMBOL_SCHEMA = 52,                    /* SCHEMA  */
+  YYSYMBOL_SCHEMA_INST = 53,               /* SCHEMA_INST  */
+  YYSYMBOL_LBRACKET = 54,                  /* LBRACKET  */
+  YYSYMBOL_RBRACKET = 55,                  /* RBRACKET  */
+  YYSYMBOL_LBRACE = 56,                    /* LBRACE  */
+  YYSYMBOL_RBRACE = 57,                    /* RBRACE  */
+  YYSYMBOL_BACKSLASH = 58,                 /* BACKSLASH  */
+  YYSYMBOL_NUMBER = 59,                    /* NUMBER  */
+  YYSYMBOL_YYACCEPT = 60,                  /* $accept  */
+  YYSYMBOL_input = 61,                     /* input  */
+  YYSYMBOL_statement_list = 62,            /* statement_list  */
+  YYSYMBOL_statement = 63,                 /* statement  */
+  YYSYMBOL_formula = 64,                   /* formula  */
+  YYSYMBOL_iff_formula = 65,               /* iff_formula  */
+  YYSYMBOL_implies_formula = 66,           /* implies_formula  */
+  YYSYMBOL_or_formula = 67,                /* or_formula  */
+  YYSYMBOL_and_formula = 68,               /* and_formula  */
+  YYSYMBOL_unary_formula = 69,             /* unary_formula  */
+  YYSYMBOL_atom = 70,                      /* atom  */
+  YYSYMBOL_predicate = 71,                 /* predicate  */
+  YYSYMBOL_term_list = 72,                 /* term_list  */
+  YYSYMBOL_term = 73,                      /* term  */
+  YYSYMBOL_proof_block = 74,               /* proof_block  */
+  YYSYMBOL_unproved_deps = 75,             /* unproved_deps  */
+  YYSYMBOL_proof_step_list = 76,           /* proof_step_list  */
+  YYSYMBOL_proof_step = 77,                /* proof_step  */
+  YYSYMBOL_rule_call = 78,                 /* rule_call  */
+  YYSYMBOL_id_list = 79,                   /* id_list  */
+  YYSYMBOL_schema_binding_list = 80,       /* schema_binding_list  */
+  YYSYMBOL_schema_var_list = 81,           /* schema_var_list  */
+  YYSYMBOL_schema_var_decl = 82,           /* schema_var_decl  */
+  YYSYMBOL_schema_binding = 83,            /* schema_binding  */
+  YYSYMBOL_lambda_params = 84              /* lambda_params  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -495,19 +493,19 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  37
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   179
+#define YYLAST   175
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  62
+#define YYNTOKENS  60
 /* YYNNTS -- Number of nonterminals.  */
 #define YYNNTS  25
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  83
+#define YYNRULES  81
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  180
+#define YYNSTATES  176
 
 /* YYMAXUTOK -- Last valid token kind.  */
-#define YYMAXUTOK   316
+#define YYMAXUTOK   314
 
 
 /* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
@@ -552,7 +550,7 @@ static const yytype_int8 yytranslate[] =
       25,    26,    27,    28,    29,    30,    31,    32,    33,    34,
       35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
       45,    46,    47,    48,    49,    50,    51,    52,    53,    54,
-      55,    56,    57,    58,    59,    60,    61
+      55,    56,    57,    58,    59
 };
 
 #if YYDEBUG
@@ -566,8 +564,8 @@ static const yytype_int16 yyrline[] =
      239,   243,   250,   254,   258,   262,   266,   271,   278,   281,
      287,   293,   296,   299,   302,   308,   311,   317,   320,   323,
      326,   329,   332,   338,   341,   344,   347,   353,   359,   362,
-     365,   368,   375,   380,   388,   392,   399,   403,   410,   416,
-     425,   431,   441,   446
+     369,   374,   382,   386,   393,   397,   404,   410,   419,   425,
+     435,   440
 };
 #endif
 
@@ -591,13 +589,12 @@ static const char *const yytname[] =
   "OR_INTRO_R", "OR_ELIM", "IMPLIES_INTRO", "IMPLIES_ELIM", "NOT_INTRO",
   "NOT_ELIM", "BOTTOM_ELIM", "IFF_INTRO", "IFF_ELIM_L", "IFF_ELIM_R",
   "FORALL_INTRO", "FORALL_ELIM", "EXISTS_INTRO", "EXISTS_ELIM",
-  "DOUBLE_NEG_ELIM", "EXCLUDED_MIDDLE", "EQ_SUBST", "EQ_SYM", "IOTA_ELIM",
-  "IOTA", "UNPROVED", "SCHEMA", "SCHEMA_INST", "LBRACKET", "RBRACKET",
-  "LBRACE", "RBRACE", "BACKSLASH", "NUMBER", "$accept", "input",
-  "statement_list", "statement", "formula", "iff_formula",
-  "implies_formula", "or_formula", "and_formula", "unary_formula", "atom",
-  "predicate", "term_list", "term", "proof_block", "unproved_deps",
-  "proof_step_list", "proof_step", "rule_call", "id_list",
+  "DOUBLE_NEG_ELIM", "EXCLUDED_MIDDLE", "IOTA_ELIM", "IOTA", "UNPROVED",
+  "SCHEMA", "SCHEMA_INST", "LBRACKET", "RBRACKET", "LBRACE", "RBRACE",
+  "BACKSLASH", "NUMBER", "$accept", "input", "statement_list", "statement",
+  "formula", "iff_formula", "implies_formula", "or_formula", "and_formula",
+  "unary_formula", "atom", "predicate", "term_list", "term", "proof_block",
+  "unproved_deps", "proof_step_list", "proof_step", "rule_call", "id_list",
   "schema_binding_list", "schema_var_list", "schema_var_decl",
   "schema_binding", "lambda_params", YY_NULLPTR
 };
@@ -609,7 +606,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-31)
+#define YYPACT_NINF (-35)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -623,24 +620,24 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int16 yypact[] =
 {
-       6,     5,   116,   116,   -31,     3,     4,     0,    29,    43,
-      52,    56,    59,    65,    18,   -31,   -31,    66,   -31,    19,
-      63,   -31,   -31,   -31,   -31,    15,    61,   -31,    72,    76,
-      81,    82,   111,   115,   -31,   123,    71,   -31,   -31,   116,
-     116,   116,   116,   -31,    78,   -31,    36,   -31,   -31,   116,
-     116,   116,    75,   116,    10,   122,   132,   -31,    63,   -31,
-     -31,   133,   -31,    47,   -31,   -31,   -31,   132,   -31,   127,
-     135,   136,   -31,    42,   -31,   121,   137,     1,   -31,   138,
-     -31,     7,    67,   -31,   -31,   114,   -31,   140,    83,   132,
-     139,   116,   141,   116,   142,   116,   144,   146,   148,   144,
-     144,   144,   149,   144,   150,   144,   144,   144,   144,   144,
-     151,    47,   144,   144,   153,   154,   144,   144,   144,   155,
-     -31,   156,   152,   157,   -31,   116,   158,   116,   -31,   -31,
-     -31,   -31,   159,   -31,   -31,   159,   159,   159,   -31,   159,
-     -31,   159,   159,   159,   159,   159,   -31,   161,   159,   159,
-     -31,   -31,   159,   159,   159,   102,   -31,   116,   -31,   -31,
-     -31,   -31,   162,   166,   -31,   -31,   163,    -6,   -31,    -1,
-     166,   -31,   167,   -31,   -31,   -31,    27,   -31,   116,   -31
+       6,     9,   114,   114,   -35,    29,    40,     2,    43,    56,
+      -3,    63,    73,    77,    18,   -35,   -35,    65,   -35,    30,
+      70,   -35,   -35,   -35,   -35,    15,    78,   -35,    75,    79,
+      76,    83,    81,   109,   -35,    85,    68,   -35,   -35,   114,
+     114,   114,   114,   -35,    74,   -35,    57,   -35,   -35,   114,
+     114,   114,    71,   114,    10,   120,   125,   -35,    70,   -35,
+     -35,   126,   -35,    47,   -35,   -35,   -35,   125,   -35,   123,
+     131,   132,   -35,     7,   -35,   117,   133,     0,   -35,   129,
+     -35,     1,    67,   -35,   -35,   112,   -35,   137,    82,   125,
+     134,   114,   135,   114,   139,   114,   142,   143,   144,   142,
+     142,   142,   145,   142,   146,   142,   142,   142,   142,   142,
+     147,    47,   142,   142,   149,   150,   142,   151,   -35,   152,
+     148,   153,   -35,   114,   154,   114,   -35,   -35,   -35,   -35,
+     155,   -35,   -35,   155,   155,   155,   -35,   155,   -35,   155,
+     155,   155,   155,   155,   -35,   157,   155,   155,   -35,   -35,
+     155,   100,   -35,   114,   -35,   -35,   -35,   -35,   158,   162,
+     -35,   -35,   159,    -4,   -35,    -1,   162,   -35,   163,   -35,
+     -35,   -35,    27,   -35,   114,   -35
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -655,33 +652,33 @@ static const yytype_int8 yydefact[] =
        0,     0,     0,    34,     0,    30,     0,    32,    27,     0,
        0,     0,     0,     0,     0,     0,     0,    14,    18,    16,
       20,     0,    29,     0,    23,    24,     6,     0,     8,     0,
-       0,     0,    38,    36,    40,     0,    78,     0,    76,     0,
+       0,     0,    38,    36,    40,     0,    76,     0,    74,     0,
       33,     0,     0,    42,    47,    37,    41,     0,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
        0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-      46,     0,     0,     0,    77,     0,     0,     0,    43,    45,
-      44,    72,    48,    49,    50,    51,    52,    53,    54,    55,
-      56,    57,    58,    59,    60,    61,    62,    63,    64,    65,
-      66,    67,    68,    69,    70,     0,    39,     0,    79,     9,
-      35,    10,     0,     0,     7,    73,     0,     0,    74,     0,
-       0,    71,     0,    80,    75,    82,     0,    83,     0,    81
+       0,     0,     0,     0,     0,     0,     0,     0,    46,     0,
+       0,     0,    75,     0,     0,     0,    43,    45,    44,    70,
+      48,    49,    50,    51,    52,    53,    54,    55,    56,    57,
+      58,    59,    60,    61,    62,    63,    64,    65,    66,    67,
+      68,     0,    39,     0,    77,     9,    35,    10,     0,     0,
+       7,    71,     0,     0,    72,     0,     0,    69,     0,    78,
+      73,    80,     0,    81,     0,    79
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int16 yypgoto[] =
 {
-     -31,   -31,   -31,   160,    -2,   -31,    16,   -31,   131,     2,
-     -31,   -31,    51,   110,   -31,   -31,   -31,   104,   -31,   -30,
-     -31,   108,    89,     9,   -31
+     -35,   -35,   -35,   156,    -2,   -35,    21,   -35,   118,     3,
+     -35,   -35,    58,   104,   -35,   -35,   -35,    98,   -35,   -34,
+     -35,   106,    86,     8,   -35
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_uint8 yydefgoto[] =
 {
        0,    13,    14,    15,    16,    17,    18,    19,    20,    21,
-      22,    23,    46,    47,    24,    85,    73,    74,   120,   132,
-     167,    77,    78,   168,   176
+      22,    23,    46,    47,    24,    85,    73,    74,   118,   130,
+     163,    77,    78,   164,   172
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -689,46 +686,46 @@ static const yytype_uint8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_uint8 yytable[] =
 {
-      26,   170,     1,    30,     2,    27,    28,    29,    89,     1,
-      25,     2,     3,    69,    89,     4,     5,     6,    43,     3,
+      26,    34,     1,   166,     2,    30,    27,    89,    89,     1,
+      69,     2,     3,    69,    25,     4,     5,     6,    43,     3,
       44,    45,     4,     5,     6,     7,     8,     9,    10,    11,
-     177,    40,    32,    41,    70,   178,    71,     7,     8,     9,
-      10,    11,    62,    63,    60,    69,    33,    64,    65,    66,
-      43,    68,    44,   171,    31,    57,    34,    59,    90,   172,
-      12,    35,    36,    72,    92,    37,    70,    48,    71,   135,
-     136,   137,    12,   139,    42,   141,   142,   143,   144,   145,
-      49,    39,   148,   149,    50,    52,   152,   153,   154,   126,
-      51,   128,    93,   130,    94,    95,    96,    97,    98,    99,
+     173,    70,    28,    71,    70,   174,    71,     7,     8,     9,
+      10,    11,    40,    29,    41,    60,    32,    64,    65,    66,
+      43,    68,    44,   167,    31,    90,    92,   168,    12,    33,
+      57,    72,    59,    62,    63,   133,   134,   135,    35,   137,
+      12,   139,   140,   141,   142,   143,    36,    37,   146,   147,
+      39,    42,   150,    49,    48,    51,    52,    50,    55,   124,
+      53,   126,    93,   128,    94,    95,    96,    97,    98,    99,
      100,   101,   102,   103,   104,   105,   106,   107,   108,   109,
-     110,   111,   112,   113,   114,   115,   116,   117,   118,     1,
-      53,     2,   119,   159,    54,   161,    55,    56,    75,     3,
-      61,    67,     4,     5,     6,    76,    79,    82,    83,    84,
-      87,   121,    88,   122,   123,   129,    91,   131,   125,   133,
-     127,   134,   138,   140,   146,   164,   150,   151,   155,   156,
-     163,   157,   147,   158,   160,   165,   162,   173,    63,   166,
-     175,    58,   169,    80,    38,    81,   179,    86,   124,   174
+     110,   111,   112,   113,   114,   115,   116,     1,    54,     2,
+     117,   155,    56,   157,    61,    67,    75,     3,    76,    79,
+       4,     5,     6,    82,    83,    84,    87,    91,    88,   119,
+     120,   121,   127,   123,   125,   129,   131,   132,   136,   138,
+     144,   160,   148,   149,   151,   152,   159,   153,    58,   154,
+     156,   161,   158,   169,    63,   162,   171,    80,   165,   145,
+      38,    86,   175,    81,   170,   122
 };
 
 static const yytype_uint8 yycheck[] =
 {
-       2,     7,     3,     3,     5,     3,     3,     3,     7,     3,
-       5,     5,    13,     3,     7,    16,    17,    18,     3,    13,
+       2,     4,     3,     7,     5,     3,     3,     7,     7,     3,
+       3,     5,    13,     3,     5,    16,    17,    18,     3,    13,
        5,     6,    16,    17,    18,    19,    20,    21,    22,    23,
-       3,    12,     3,    14,    24,     8,    26,    19,    20,    21,
-      22,    23,     6,     7,    42,     3,     3,    49,    50,    51,
-       3,    53,     5,    59,    54,    39,     4,    41,    57,    60,
-      54,     5,     3,    53,    57,     0,    24,     6,    26,    99,
-     100,   101,    54,   103,    11,   105,   106,   107,   108,   109,
-       8,    15,   112,   113,     8,     3,   116,   117,   118,    91,
+       3,    24,     3,    26,    24,     8,    26,    19,    20,    21,
+      22,    23,    12,     3,    14,    42,     3,    49,    50,    51,
+       3,    53,     5,    57,    52,    55,    55,    58,    52,     3,
+      39,    51,    41,     6,     7,    99,   100,   101,     5,   103,
+      52,   105,   106,   107,   108,   109,     3,     0,   112,   113,
+      15,    11,   116,     8,     6,     9,     3,     8,     3,    91,
        9,    93,    25,    95,    27,    28,    29,    30,    31,    32,
       33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
-      43,    44,    45,    46,    47,    48,    49,    50,    51,     3,
-       9,     5,    55,   125,     9,   127,     3,    56,     6,    13,
-      52,    56,    16,    17,    18,     3,     3,    10,     3,     3,
-      19,    27,     5,     3,    61,     3,     8,     3,     9,     3,
-       9,     3,     3,     3,     3,   157,     3,     3,     3,     3,
-      58,     9,   111,     6,     6,     3,     7,   169,     7,     3,
-       3,    40,     9,    63,    14,    67,   178,    73,    89,   170
+      43,    44,    45,    46,    47,    48,    49,     3,     9,     5,
+      53,   123,    54,   125,    50,    54,     6,    13,     3,     3,
+      16,    17,    18,    10,     3,     3,    19,     8,     5,    27,
+       3,    59,     3,     9,     9,     3,     3,     3,     3,     3,
+       3,   153,     3,     3,     3,     3,    56,     9,    40,     6,
+       6,     3,     7,   165,     7,     3,     3,    63,     9,   111,
+      14,    73,   174,    67,   166,    89
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
@@ -736,37 +733,37 @@ static const yytype_uint8 yycheck[] =
 static const yytype_int8 yystos[] =
 {
        0,     3,     5,    13,    16,    17,    18,    19,    20,    21,
-      22,    23,    54,    63,    64,    65,    66,    67,    68,    69,
-      70,    71,    72,    73,    76,     5,    66,    71,     3,     3,
-       3,    54,     3,     3,     4,     5,     3,     0,    65,    15,
-      12,    14,    11,     3,     5,     6,    74,    75,     6,     8,
-       8,     9,     3,     9,     9,     3,    56,    68,    70,    68,
-      71,    52,     6,     7,    66,    66,    66,    56,    66,     3,
-      24,    26,    53,    78,    79,     6,     3,    83,    84,     3,
-      75,    83,    10,     3,     3,    77,    79,    19,     5,     7,
-      57,     8,    57,    25,    27,    28,    29,    30,    31,    32,
+      22,    23,    52,    61,    62,    63,    64,    65,    66,    67,
+      68,    69,    70,    71,    74,     5,    64,    69,     3,     3,
+       3,    52,     3,     3,     4,     5,     3,     0,    63,    15,
+      12,    14,    11,     3,     5,     6,    72,    73,     6,     8,
+       8,     9,     3,     9,     9,     3,    54,    66,    68,    66,
+      69,    50,     6,     7,    64,    64,    64,    54,    64,     3,
+      24,    26,    51,    76,    77,     6,     3,    81,    82,     3,
+      73,    81,    10,     3,     3,    75,    77,    19,     5,     7,
+      55,     8,    55,    25,    27,    28,    29,    30,    31,    32,
       33,    34,    35,    36,    37,    38,    39,    40,    41,    42,
-      43,    44,    45,    46,    47,    48,    49,    50,    51,    55,
-      80,    27,     3,    61,    84,     9,    66,     9,    66,     3,
-      66,     3,    81,     3,     3,    81,    81,    81,     3,    81,
-       3,    81,    81,    81,    81,    81,     3,    74,    81,    81,
-       3,     3,    81,    81,    81,     3,     3,     9,     6,    66,
-       6,    66,     7,    58,    66,     3,     3,    82,    85,     9,
-       7,    59,    60,    66,    85,     3,    86,     3,     8,    66
+      43,    44,    45,    46,    47,    48,    49,    53,    78,    27,
+       3,    59,    82,     9,    64,     9,    64,     3,    64,     3,
+      79,     3,     3,    79,    79,    79,     3,    79,     3,    79,
+      79,    79,    79,    79,     3,    72,    79,    79,     3,     3,
+      79,     3,     3,     9,     6,    64,     6,    64,     7,    56,
+      64,     3,     3,    80,    83,     9,     7,    57,    58,    64,
+      83,     3,    84,     3,     8,    64
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    62,    63,    63,    64,    64,    65,    65,    65,    65,
-      65,    65,    65,    66,    67,    67,    68,    68,    69,    69,
-      70,    70,    71,    71,    71,    71,    72,    72,    72,    73,
-      73,    73,    74,    74,    75,    75,    76,    76,    77,    77,
-      78,    78,    79,    79,    79,    79,    79,    79,    80,    80,
-      80,    80,    80,    80,    80,    80,    80,    80,    80,    80,
-      80,    80,    80,    80,    80,    80,    80,    80,    80,    80,
-      80,    80,    81,    81,    82,    82,    83,    83,    84,    84,
-      85,    85,    86,    86
+       0,    60,    61,    61,    62,    62,    63,    63,    63,    63,
+      63,    63,    63,    64,    65,    65,    66,    66,    67,    67,
+      68,    68,    69,    69,    69,    69,    70,    70,    70,    71,
+      71,    71,    72,    72,    73,    73,    74,    74,    75,    75,
+      76,    76,    77,    77,    77,    77,    77,    77,    78,    78,
+      78,    78,    78,    78,    78,    78,    78,    78,    78,    78,
+      78,    78,    78,    78,    78,    78,    78,    78,    78,    78,
+      79,    79,    80,    80,    81,    81,    82,    82,    83,    83,
+      84,    84
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
@@ -778,9 +775,9 @@ static const yytype_int8 yyr2[] =
        3,     1,     1,     3,     1,     6,     4,     5,     0,     3,
        1,     2,     2,     4,     4,     4,     3,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     5,     1,     3,     1,     3,     1,     3,     1,     4,
-       3,     6,     1,     2
+       2,     2,     2,     2,     2,     2,     2,     2,     2,     5,
+       1,     3,     1,     3,     1,     3,     1,     4,     3,     6,
+       1,     2
 };
 
 
@@ -1387,157 +1384,157 @@ yydestruct (const char *yymsg,
     case YYSYMBOL_IDENTIFIER: /* IDENTIFIER  */
 #line 68 "formula.y"
             { delete ((*yyvaluep).str); }
-#line 1391 "formula_parser.tab.cc"
+#line 1388 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_STRING_LITERAL: /* STRING_LITERAL  */
 #line 68 "formula.y"
             { delete ((*yyvaluep).str); }
-#line 1397 "formula_parser.tab.cc"
+#line 1394 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_NUMBER: /* NUMBER  */
 #line 68 "formula.y"
             { delete ((*yyvaluep).str); }
-#line 1403 "formula_parser.tab.cc"
+#line 1400 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_statement_list: /* statement_list  */
 #line 71 "formula.y"
             { for (auto* n : *((*yyvaluep).node_list)) delete n; delete ((*yyvaluep).node_list); }
-#line 1409 "formula_parser.tab.cc"
+#line 1406 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_statement: /* statement  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1415 "formula_parser.tab.cc"
+#line 1412 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_formula: /* formula  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1421 "formula_parser.tab.cc"
+#line 1418 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_iff_formula: /* iff_formula  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1427 "formula_parser.tab.cc"
+#line 1424 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_implies_formula: /* implies_formula  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1433 "formula_parser.tab.cc"
+#line 1430 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_or_formula: /* or_formula  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1439 "formula_parser.tab.cc"
+#line 1436 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_and_formula: /* and_formula  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1445 "formula_parser.tab.cc"
+#line 1442 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_unary_formula: /* unary_formula  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1451 "formula_parser.tab.cc"
+#line 1448 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_atom: /* atom  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1457 "formula_parser.tab.cc"
+#line 1454 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_predicate: /* predicate  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1463 "formula_parser.tab.cc"
+#line 1460 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_term_list: /* term_list  */
 #line 71 "formula.y"
             { for (auto* n : *((*yyvaluep).node_list)) delete n; delete ((*yyvaluep).node_list); }
-#line 1469 "formula_parser.tab.cc"
+#line 1466 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_term: /* term  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1475 "formula_parser.tab.cc"
+#line 1472 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_proof_block: /* proof_block  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1481 "formula_parser.tab.cc"
+#line 1478 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_unproved_deps: /* unproved_deps  */
 #line 71 "formula.y"
             { for (auto* n : *((*yyvaluep).node_list)) delete n; delete ((*yyvaluep).node_list); }
-#line 1487 "formula_parser.tab.cc"
+#line 1484 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_proof_step_list: /* proof_step_list  */
 #line 71 "formula.y"
             { for (auto* n : *((*yyvaluep).node_list)) delete n; delete ((*yyvaluep).node_list); }
-#line 1493 "formula_parser.tab.cc"
+#line 1490 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_proof_step: /* proof_step  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1499 "formula_parser.tab.cc"
+#line 1496 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_rule_call: /* rule_call  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1505 "formula_parser.tab.cc"
+#line 1502 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_id_list: /* id_list  */
 #line 71 "formula.y"
             { for (auto* n : *((*yyvaluep).node_list)) delete n; delete ((*yyvaluep).node_list); }
-#line 1511 "formula_parser.tab.cc"
+#line 1508 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_schema_binding_list: /* schema_binding_list  */
 #line 71 "formula.y"
             { for (auto* n : *((*yyvaluep).node_list)) delete n; delete ((*yyvaluep).node_list); }
-#line 1517 "formula_parser.tab.cc"
+#line 1514 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_schema_var_list: /* schema_var_list  */
 #line 71 "formula.y"
             { for (auto* n : *((*yyvaluep).node_list)) delete n; delete ((*yyvaluep).node_list); }
-#line 1523 "formula_parser.tab.cc"
+#line 1520 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_schema_var_decl: /* schema_var_decl  */
 #line 69 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1529 "formula_parser.tab.cc"
+#line 1526 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_schema_binding: /* schema_binding  */
 #line 70 "formula.y"
             { delete ((*yyvaluep).node); }
-#line 1535 "formula_parser.tab.cc"
+#line 1532 "formula_parser.tab.cc"
         break;
 
     case YYSYMBOL_lambda_params: /* lambda_params  */
 #line 71 "formula.y"
             { for (auto* n : *((*yyvaluep).node_list)) delete n; delete ((*yyvaluep).node_list); }
-#line 1541 "formula_parser.tab.cc"
+#line 1538 "formula_parser.tab.cc"
         break;
 
       default:
@@ -1906,13 +1903,13 @@ yyreduce:
   case 2: /* input: formula  */
 #line 78 "formula.y"
               { ctx->result = (yyvsp[0].node); }
-#line 1910 "formula_parser.tab.cc"
+#line 1907 "formula_parser.tab.cc"
     break;
 
   case 3: /* input: statement_list  */
 #line 79 "formula.y"
                      { ctx->statements = (yyvsp[0].node_list); }
-#line 1916 "formula_parser.tab.cc"
+#line 1913 "formula_parser.tab.cc"
     break;
 
   case 4: /* statement_list: statement  */
@@ -1921,7 +1918,7 @@ yyreduce:
         (yyval.node_list) = new std::vector<ASTNode*>();
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 1925 "formula_parser.tab.cc"
+#line 1922 "formula_parser.tab.cc"
     break;
 
   case 5: /* statement_list: statement_list statement  */
@@ -1930,7 +1927,7 @@ yyreduce:
         (yyval.node_list) = (yyvsp[-1].node_list);
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 1934 "formula_parser.tab.cc"
+#line 1931 "formula_parser.tab.cc"
     break;
 
   case 6: /* statement: AXIOM IDENTIFIER COLON formula  */
@@ -1939,7 +1936,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_statement(ASTNode::AxiomStmt, *(yyvsp[-2].str), (yyvsp[0].node));
         delete (yyvsp[-2].str);
     }
-#line 1943 "formula_parser.tab.cc"
+#line 1940 "formula_parser.tab.cc"
     break;
 
   case 7: /* statement: DEF LPAREN IDENTIFIER RPAREN AXIOM IDENTIFIER COLON formula  */
@@ -1948,7 +1945,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_def_statement(*(yyvsp[-5].str), *(yyvsp[-2].str), (yyvsp[0].node));
         delete (yyvsp[-5].str); delete (yyvsp[-2].str);
     }
-#line 1952 "formula_parser.tab.cc"
+#line 1949 "formula_parser.tab.cc"
     break;
 
   case 8: /* statement: CLAIM IDENTIFIER COLON formula  */
@@ -1957,7 +1954,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_statement(ASTNode::ClaimStmt, *(yyvsp[-2].str), (yyvsp[0].node));
         delete (yyvsp[-2].str);
     }
-#line 1961 "formula_parser.tab.cc"
+#line 1958 "formula_parser.tab.cc"
     break;
 
   case 9: /* statement: SCHEMA IDENTIFIER LBRACKET schema_var_list RBRACKET COLON formula  */
@@ -1966,7 +1963,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_schema_stmt(*(yyvsp[-5].str), (yyvsp[-3].node_list), (yyvsp[0].node));
         delete (yyvsp[-5].str);
     }
-#line 1970 "formula_parser.tab.cc"
+#line 1967 "formula_parser.tab.cc"
     break;
 
   case 10: /* statement: AXIOM SCHEMA IDENTIFIER LBRACKET schema_var_list RBRACKET COLON formula  */
@@ -1975,13 +1972,13 @@ yyreduce:
         (yyval.node) = ASTNode::make_axiom_schema_stmt(*(yyvsp[-5].str), (yyvsp[-3].node_list), (yyvsp[0].node));
         delete (yyvsp[-5].str);
     }
-#line 1979 "formula_parser.tab.cc"
+#line 1976 "formula_parser.tab.cc"
     break;
 
   case 11: /* statement: proof_block  */
 #line 114 "formula.y"
                   { (yyval.node) = (yyvsp[0].node); }
-#line 1985 "formula_parser.tab.cc"
+#line 1982 "formula_parser.tab.cc"
     break;
 
   case 12: /* statement: INCLUDE STRING_LITERAL  */
@@ -1990,13 +1987,13 @@ yyreduce:
         (yyval.node) = ASTNode::make_include(*(yyvsp[0].str));
         delete (yyvsp[0].str);
     }
-#line 1994 "formula_parser.tab.cc"
+#line 1991 "formula_parser.tab.cc"
     break;
 
   case 13: /* formula: iff_formula  */
 #line 122 "formula.y"
                   { (yyval.node) = (yyvsp[0].node); }
-#line 2000 "formula_parser.tab.cc"
+#line 1997 "formula_parser.tab.cc"
     break;
 
   case 14: /* iff_formula: iff_formula IFF implies_formula  */
@@ -2004,13 +2001,13 @@ yyreduce:
                                       {
         (yyval.node) = new ASTNode(ASTNode::Iff, (yyvsp[-2].node), (yyvsp[0].node));
     }
-#line 2008 "formula_parser.tab.cc"
+#line 2005 "formula_parser.tab.cc"
     break;
 
   case 15: /* iff_formula: implies_formula  */
 #line 129 "formula.y"
                       { (yyval.node) = (yyvsp[0].node); }
-#line 2014 "formula_parser.tab.cc"
+#line 2011 "formula_parser.tab.cc"
     break;
 
   case 16: /* implies_formula: or_formula IMPLIES implies_formula  */
@@ -2018,13 +2015,13 @@ yyreduce:
                                          {
         (yyval.node) = new ASTNode(ASTNode::Implies, (yyvsp[-2].node), (yyvsp[0].node));
     }
-#line 2022 "formula_parser.tab.cc"
+#line 2019 "formula_parser.tab.cc"
     break;
 
   case 17: /* implies_formula: or_formula  */
 #line 136 "formula.y"
                  { (yyval.node) = (yyvsp[0].node); }
-#line 2028 "formula_parser.tab.cc"
+#line 2025 "formula_parser.tab.cc"
     break;
 
   case 18: /* or_formula: or_formula OR and_formula  */
@@ -2032,13 +2029,13 @@ yyreduce:
                                 {
         (yyval.node) = new ASTNode(ASTNode::Or, (yyvsp[-2].node), (yyvsp[0].node));
     }
-#line 2036 "formula_parser.tab.cc"
+#line 2033 "formula_parser.tab.cc"
     break;
 
   case 19: /* or_formula: and_formula  */
 #line 143 "formula.y"
                   { (yyval.node) = (yyvsp[0].node); }
-#line 2042 "formula_parser.tab.cc"
+#line 2039 "formula_parser.tab.cc"
     break;
 
   case 20: /* and_formula: and_formula AND unary_formula  */
@@ -2046,13 +2043,13 @@ yyreduce:
                                     {
         (yyval.node) = new ASTNode(ASTNode::And, (yyvsp[-2].node), (yyvsp[0].node));
     }
-#line 2050 "formula_parser.tab.cc"
+#line 2047 "formula_parser.tab.cc"
     break;
 
   case 21: /* and_formula: unary_formula  */
 #line 150 "formula.y"
                     { (yyval.node) = (yyvsp[0].node); }
-#line 2056 "formula_parser.tab.cc"
+#line 2053 "formula_parser.tab.cc"
     break;
 
   case 22: /* unary_formula: NOT unary_formula  */
@@ -2060,7 +2057,7 @@ yyreduce:
                         {
         (yyval.node) = new ASTNode(ASTNode::Not, (yyvsp[0].node));
     }
-#line 2064 "formula_parser.tab.cc"
+#line 2061 "formula_parser.tab.cc"
     break;
 
   case 23: /* unary_formula: FORALL IDENTIFIER DOT formula  */
@@ -2069,7 +2066,7 @@ yyreduce:
         (yyval.node) = new ASTNode(ASTNode::Forall, *(yyvsp[-2].str), (yyvsp[0].node));
         delete (yyvsp[-2].str);
     }
-#line 2073 "formula_parser.tab.cc"
+#line 2070 "formula_parser.tab.cc"
     break;
 
   case 24: /* unary_formula: EXISTS IDENTIFIER DOT formula  */
@@ -2078,13 +2075,13 @@ yyreduce:
         (yyval.node) = new ASTNode(ASTNode::Exists, *(yyvsp[-2].str), (yyvsp[0].node));
         delete (yyvsp[-2].str);
     }
-#line 2082 "formula_parser.tab.cc"
+#line 2079 "formula_parser.tab.cc"
     break;
 
   case 25: /* unary_formula: atom  */
 #line 165 "formula.y"
            { (yyval.node) = (yyvsp[0].node); }
-#line 2088 "formula_parser.tab.cc"
+#line 2085 "formula_parser.tab.cc"
     break;
 
   case 26: /* atom: BOTTOM  */
@@ -2092,7 +2089,7 @@ yyreduce:
              {
         (yyval.node) = new ASTNode(ASTNode::Bottom);
     }
-#line 2096 "formula_parser.tab.cc"
+#line 2093 "formula_parser.tab.cc"
     break;
 
   case 27: /* atom: LPAREN formula RPAREN  */
@@ -2100,13 +2097,13 @@ yyreduce:
                             {
         (yyval.node) = (yyvsp[-1].node);
     }
-#line 2104 "formula_parser.tab.cc"
+#line 2101 "formula_parser.tab.cc"
     break;
 
   case 28: /* atom: predicate  */
 #line 175 "formula.y"
                 { (yyval.node) = (yyvsp[0].node); }
-#line 2110 "formula_parser.tab.cc"
+#line 2107 "formula_parser.tab.cc"
     break;
 
   case 29: /* predicate: IDENTIFIER LPAREN term_list RPAREN  */
@@ -2115,7 +2112,7 @@ yyreduce:
         (yyval.node) = new ASTNode(ASTNode::Predicate, *(yyvsp[-3].str), (yyvsp[-1].node_list));
         delete (yyvsp[-3].str);
     }
-#line 2119 "formula_parser.tab.cc"
+#line 2116 "formula_parser.tab.cc"
     break;
 
   case 30: /* predicate: IDENTIFIER LPAREN RPAREN  */
@@ -2124,7 +2121,7 @@ yyreduce:
         (yyval.node) = new ASTNode(ASTNode::Predicate, *(yyvsp[-2].str), new std::vector<ASTNode*>());
         delete (yyvsp[-2].str);
     }
-#line 2128 "formula_parser.tab.cc"
+#line 2125 "formula_parser.tab.cc"
     break;
 
   case 31: /* predicate: IDENTIFIER  */
@@ -2133,7 +2130,7 @@ yyreduce:
         (yyval.node) = new ASTNode(ASTNode::Predicate, *(yyvsp[0].str), new std::vector<ASTNode*>());
         delete (yyvsp[0].str);
     }
-#line 2137 "formula_parser.tab.cc"
+#line 2134 "formula_parser.tab.cc"
     break;
 
   case 32: /* term_list: term  */
@@ -2142,7 +2139,7 @@ yyreduce:
         (yyval.node_list) = new std::vector<ASTNode*>();
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 2146 "formula_parser.tab.cc"
+#line 2143 "formula_parser.tab.cc"
     break;
 
   case 33: /* term_list: term_list COMMA term  */
@@ -2151,7 +2148,7 @@ yyreduce:
         (yyval.node_list) = (yyvsp[-2].node_list);
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 2155 "formula_parser.tab.cc"
+#line 2152 "formula_parser.tab.cc"
     break;
 
   case 34: /* term: IDENTIFIER  */
@@ -2160,7 +2157,7 @@ yyreduce:
         (yyval.node) = new ASTNode(ASTNode::Term, *(yyvsp[0].str));
         delete (yyvsp[0].str);
     }
-#line 2164 "formula_parser.tab.cc"
+#line 2161 "formula_parser.tab.cc"
     break;
 
   case 35: /* term: LPAREN IOTA IDENTIFIER DOT formula RPAREN  */
@@ -2170,7 +2167,7 @@ yyreduce:
         (yyval.node) = new ASTNode(ASTNode::DescriptionTerm, *(yyvsp[-3].str), (yyvsp[-1].node));
         delete (yyvsp[-3].str);
     }
-#line 2174 "formula_parser.tab.cc"
+#line 2171 "formula_parser.tab.cc"
     break;
 
   case 36: /* proof_block: PROOF IDENTIFIER COLON proof_step_list  */
@@ -2179,7 +2176,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_proof_block(*(yyvsp[-2].str), (yyvsp[0].node_list));
         delete (yyvsp[-2].str);
     }
-#line 2183 "formula_parser.tab.cc"
+#line 2180 "formula_parser.tab.cc"
     break;
 
   case 37: /* proof_block: PROOF IDENTIFIER COLON UNPROVED unproved_deps  */
@@ -2189,13 +2186,13 @@ yyreduce:
         (yyval.node)->rule_name = "UNPROVED";
         delete (yyvsp[-3].str);
     }
-#line 2193 "formula_parser.tab.cc"
+#line 2190 "formula_parser.tab.cc"
     break;
 
   case 38: /* unproved_deps: %empty  */
 #line 230 "formula.y"
                   { (yyval.node_list) = new std::vector<ASTNode*>(); }
-#line 2199 "formula_parser.tab.cc"
+#line 2196 "formula_parser.tab.cc"
     break;
 
   case 39: /* unproved_deps: unproved_deps USE IDENTIFIER  */
@@ -2205,7 +2202,7 @@ yyreduce:
         (yyval.node_list)->push_back(ASTNode::make_proof_step(ASTNode::ProofStepUse, "", *(yyvsp[0].str), nullptr, nullptr));
         delete (yyvsp[0].str);
     }
-#line 2209 "formula_parser.tab.cc"
+#line 2206 "formula_parser.tab.cc"
     break;
 
   case 40: /* proof_step_list: proof_step  */
@@ -2214,7 +2211,7 @@ yyreduce:
         (yyval.node_list) = new std::vector<ASTNode*>();
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 2218 "formula_parser.tab.cc"
+#line 2215 "formula_parser.tab.cc"
     break;
 
   case 41: /* proof_step_list: proof_step_list proof_step  */
@@ -2223,7 +2220,7 @@ yyreduce:
         (yyval.node_list) = (yyvsp[-1].node_list);
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 2227 "formula_parser.tab.cc"
+#line 2224 "formula_parser.tab.cc"
     break;
 
   case 42: /* proof_step: FIX IDENTIFIER  */
@@ -2232,7 +2229,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_proof_step(ASTNode::ProofStepFix, "", *(yyvsp[0].str), nullptr, nullptr);
         delete (yyvsp[0].str);
     }
-#line 2236 "formula_parser.tab.cc"
+#line 2233 "formula_parser.tab.cc"
     break;
 
   case 43: /* proof_step: IDENTIFIER EQUALS ASSUME formula  */
@@ -2241,7 +2238,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_proof_step(ASTNode::ProofStepAssume, *(yyvsp[-3].str), "", (yyvsp[0].node), nullptr);
         delete (yyvsp[-3].str);
     }
-#line 2245 "formula_parser.tab.cc"
+#line 2242 "formula_parser.tab.cc"
     break;
 
   case 44: /* proof_step: IDENTIFIER EQUALS LET formula  */
@@ -2250,7 +2247,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_proof_step(ASTNode::ProofStepLet, *(yyvsp[-3].str), "", (yyvsp[0].node), nullptr);
         delete (yyvsp[-3].str);
     }
-#line 2254 "formula_parser.tab.cc"
+#line 2251 "formula_parser.tab.cc"
     break;
 
   case 45: /* proof_step: IDENTIFIER EQUALS USE IDENTIFIER  */
@@ -2259,7 +2256,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_proof_step(ASTNode::ProofStepUse, *(yyvsp[-3].str), *(yyvsp[0].str), nullptr, nullptr);
         delete (yyvsp[-3].str); delete (yyvsp[0].str);
     }
-#line 2263 "formula_parser.tab.cc"
+#line 2260 "formula_parser.tab.cc"
     break;
 
   case 46: /* proof_step: IDENTIFIER EQUALS rule_call  */
@@ -2269,7 +2266,7 @@ yyreduce:
         (yyval.node) = (yyvsp[0].node);
         delete (yyvsp[-2].str);
     }
-#line 2273 "formula_parser.tab.cc"
+#line 2270 "formula_parser.tab.cc"
     break;
 
   case 47: /* proof_step: QED IDENTIFIER  */
@@ -2278,7 +2275,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_proof_step(ASTNode::ProofStepQed, "", *(yyvsp[0].str), nullptr, nullptr);
         delete (yyvsp[0].str);
     }
-#line 2282 "formula_parser.tab.cc"
+#line 2279 "formula_parser.tab.cc"
     break;
 
   case 48: /* rule_call: AND_INTRO id_list  */
@@ -2286,7 +2283,7 @@ yyreduce:
                         {
         (yyval.node) = ASTNode::make_rule_step("and_intro", (yyvsp[0].node_list));
     }
-#line 2290 "formula_parser.tab.cc"
+#line 2287 "formula_parser.tab.cc"
     break;
 
   case 49: /* rule_call: AND_ELIM_L IDENTIFIER  */
@@ -2297,7 +2294,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_rule_step("and_elim_l", args);
         delete (yyvsp[0].str);
     }
-#line 2301 "formula_parser.tab.cc"
+#line 2298 "formula_parser.tab.cc"
     break;
 
   case 50: /* rule_call: AND_ELIM_R IDENTIFIER  */
@@ -2308,7 +2305,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_rule_step("and_elim_r", args);
         delete (yyvsp[0].str);
     }
-#line 2312 "formula_parser.tab.cc"
+#line 2309 "formula_parser.tab.cc"
     break;
 
   case 51: /* rule_call: OR_INTRO_L id_list  */
@@ -2316,7 +2313,7 @@ yyreduce:
                          {
         (yyval.node) = ASTNode::make_rule_step("or_intro_l", (yyvsp[0].node_list));
     }
-#line 2320 "formula_parser.tab.cc"
+#line 2317 "formula_parser.tab.cc"
     break;
 
   case 52: /* rule_call: OR_INTRO_R id_list  */
@@ -2324,7 +2321,7 @@ yyreduce:
                          {
         (yyval.node) = ASTNode::make_rule_step("or_intro_r", (yyvsp[0].node_list));
     }
-#line 2328 "formula_parser.tab.cc"
+#line 2325 "formula_parser.tab.cc"
     break;
 
   case 53: /* rule_call: OR_ELIM id_list  */
@@ -2332,7 +2329,7 @@ yyreduce:
                       {
         (yyval.node) = ASTNode::make_rule_step("or_elim", (yyvsp[0].node_list));
     }
-#line 2336 "formula_parser.tab.cc"
+#line 2333 "formula_parser.tab.cc"
     break;
 
   case 54: /* rule_call: IMPLIES_INTRO IDENTIFIER  */
@@ -2343,7 +2340,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_rule_step("implies_intro", args);
         delete (yyvsp[0].str);
     }
-#line 2347 "formula_parser.tab.cc"
+#line 2344 "formula_parser.tab.cc"
     break;
 
   case 55: /* rule_call: IMPLIES_ELIM id_list  */
@@ -2351,7 +2348,7 @@ yyreduce:
                            {
         (yyval.node) = ASTNode::make_rule_step("implies_elim", (yyvsp[0].node_list));
     }
-#line 2355 "formula_parser.tab.cc"
+#line 2352 "formula_parser.tab.cc"
     break;
 
   case 56: /* rule_call: NOT_INTRO IDENTIFIER  */
@@ -2362,7 +2359,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_rule_step("not_intro", args);
         delete (yyvsp[0].str);
     }
-#line 2366 "formula_parser.tab.cc"
+#line 2363 "formula_parser.tab.cc"
     break;
 
   case 57: /* rule_call: NOT_ELIM id_list  */
@@ -2370,7 +2367,7 @@ yyreduce:
                        {
         (yyval.node) = ASTNode::make_rule_step("not_elim", (yyvsp[0].node_list));
     }
-#line 2374 "formula_parser.tab.cc"
+#line 2371 "formula_parser.tab.cc"
     break;
 
   case 58: /* rule_call: BOTTOM_ELIM id_list  */
@@ -2378,7 +2375,7 @@ yyreduce:
                           {
         (yyval.node) = ASTNode::make_rule_step("bottom_elim", (yyvsp[0].node_list));
     }
-#line 2382 "formula_parser.tab.cc"
+#line 2379 "formula_parser.tab.cc"
     break;
 
   case 59: /* rule_call: IFF_INTRO id_list  */
@@ -2386,7 +2383,7 @@ yyreduce:
                         {
         (yyval.node) = ASTNode::make_rule_step("iff_intro", (yyvsp[0].node_list));
     }
-#line 2390 "formula_parser.tab.cc"
+#line 2387 "formula_parser.tab.cc"
     break;
 
   case 60: /* rule_call: IFF_ELIM_L id_list  */
@@ -2394,7 +2391,7 @@ yyreduce:
                          {
         (yyval.node) = ASTNode::make_rule_step("iff_elim_l", (yyvsp[0].node_list));
     }
-#line 2398 "formula_parser.tab.cc"
+#line 2395 "formula_parser.tab.cc"
     break;
 
   case 61: /* rule_call: IFF_ELIM_R id_list  */
@@ -2402,7 +2399,7 @@ yyreduce:
                          {
         (yyval.node) = ASTNode::make_rule_step("iff_elim_r", (yyvsp[0].node_list));
     }
-#line 2406 "formula_parser.tab.cc"
+#line 2403 "formula_parser.tab.cc"
     break;
 
   case 62: /* rule_call: FORALL_INTRO IDENTIFIER  */
@@ -2413,7 +2410,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_rule_step("forall_intro", args);
         delete (yyvsp[0].str);
     }
-#line 2417 "formula_parser.tab.cc"
+#line 2414 "formula_parser.tab.cc"
     break;
 
   case 63: /* rule_call: FORALL_ELIM term_list  */
@@ -2421,7 +2418,7 @@ yyreduce:
                             {
         (yyval.node) = ASTNode::make_rule_step("forall_elim", (yyvsp[0].node_list));
     }
-#line 2425 "formula_parser.tab.cc"
+#line 2422 "formula_parser.tab.cc"
     break;
 
   case 64: /* rule_call: EXISTS_INTRO id_list  */
@@ -2429,7 +2426,7 @@ yyreduce:
                            {
         (yyval.node) = ASTNode::make_rule_step("exists_intro", (yyvsp[0].node_list));
     }
-#line 2433 "formula_parser.tab.cc"
+#line 2430 "formula_parser.tab.cc"
     break;
 
   case 65: /* rule_call: EXISTS_ELIM id_list  */
@@ -2437,7 +2434,7 @@ yyreduce:
                           {
         (yyval.node) = ASTNode::make_rule_step("exists_elim", (yyvsp[0].node_list));
     }
-#line 2441 "formula_parser.tab.cc"
+#line 2438 "formula_parser.tab.cc"
     break;
 
   case 66: /* rule_call: DOUBLE_NEG_ELIM IDENTIFIER  */
@@ -2448,7 +2445,7 @@ yyreduce:
         (yyval.node) = ASTNode::make_rule_step("double_neg_elim", args);
         delete (yyvsp[0].str);
     }
-#line 2452 "formula_parser.tab.cc"
+#line 2449 "formula_parser.tab.cc"
     break;
 
   case 67: /* rule_call: EXCLUDED_MIDDLE IDENTIFIER  */
@@ -2459,133 +2456,117 @@ yyreduce:
         (yyval.node) = ASTNode::make_rule_step("excluded_middle", args);
         delete (yyvsp[0].str);
     }
-#line 2463 "formula_parser.tab.cc"
+#line 2460 "formula_parser.tab.cc"
     break;
 
-  case 68: /* rule_call: EQ_SUBST id_list  */
+  case 68: /* rule_call: IOTA_ELIM id_list  */
 #line 359 "formula.y"
-                       {
-        (yyval.node) = ASTNode::make_rule_step("eq_subst", (yyvsp[0].node_list));
-    }
-#line 2471 "formula_parser.tab.cc"
-    break;
-
-  case 69: /* rule_call: EQ_SYM id_list  */
-#line 362 "formula.y"
-                     {
-        (yyval.node) = ASTNode::make_rule_step("eq_sym", (yyvsp[0].node_list));
-    }
-#line 2479 "formula_parser.tab.cc"
-    break;
-
-  case 70: /* rule_call: IOTA_ELIM id_list  */
-#line 365 "formula.y"
                         {
         (yyval.node) = ASTNode::make_rule_step("iota_elim", (yyvsp[0].node_list));
     }
-#line 2487 "formula_parser.tab.cc"
+#line 2468 "formula_parser.tab.cc"
     break;
 
-  case 71: /* rule_call: SCHEMA_INST IDENTIFIER LBRACE schema_binding_list RBRACE  */
-#line 368 "formula.y"
+  case 69: /* rule_call: SCHEMA_INST IDENTIFIER LBRACE schema_binding_list RBRACE  */
+#line 362 "formula.y"
                                                                {
         (yyval.node) = ASTNode::make_schema_inst_step(*(yyvsp[-3].str), (yyvsp[-1].node_list));
         delete (yyvsp[-3].str);
     }
-#line 2496 "formula_parser.tab.cc"
+#line 2477 "formula_parser.tab.cc"
     break;
 
-  case 72: /* id_list: IDENTIFIER  */
-#line 375 "formula.y"
+  case 70: /* id_list: IDENTIFIER  */
+#line 369 "formula.y"
                  {
         (yyval.node_list) = new std::vector<ASTNode*>();
         (yyval.node_list)->push_back(new ASTNode(ASTNode::Term, *(yyvsp[0].str)));
         delete (yyvsp[0].str);
     }
-#line 2506 "formula_parser.tab.cc"
+#line 2487 "formula_parser.tab.cc"
     break;
 
-  case 73: /* id_list: id_list COMMA IDENTIFIER  */
-#line 380 "formula.y"
+  case 71: /* id_list: id_list COMMA IDENTIFIER  */
+#line 374 "formula.y"
                                {
         (yyval.node_list) = (yyvsp[-2].node_list);
         (yyval.node_list)->push_back(new ASTNode(ASTNode::Term, *(yyvsp[0].str)));
         delete (yyvsp[0].str);
     }
-#line 2516 "formula_parser.tab.cc"
+#line 2497 "formula_parser.tab.cc"
     break;
 
-  case 74: /* schema_binding_list: schema_binding  */
-#line 388 "formula.y"
+  case 72: /* schema_binding_list: schema_binding  */
+#line 382 "formula.y"
                      {
         (yyval.node_list) = new std::vector<ASTNode*>();
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 2525 "formula_parser.tab.cc"
+#line 2506 "formula_parser.tab.cc"
     break;
 
-  case 75: /* schema_binding_list: schema_binding_list COMMA schema_binding  */
-#line 392 "formula.y"
+  case 73: /* schema_binding_list: schema_binding_list COMMA schema_binding  */
+#line 386 "formula.y"
                                                {
         (yyval.node_list) = (yyvsp[-2].node_list);
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 2534 "formula_parser.tab.cc"
+#line 2515 "formula_parser.tab.cc"
     break;
 
-  case 76: /* schema_var_list: schema_var_decl  */
-#line 399 "formula.y"
+  case 74: /* schema_var_list: schema_var_decl  */
+#line 393 "formula.y"
                       {
         (yyval.node_list) = new std::vector<ASTNode*>();
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 2543 "formula_parser.tab.cc"
+#line 2524 "formula_parser.tab.cc"
     break;
 
-  case 77: /* schema_var_list: schema_var_list COMMA schema_var_decl  */
-#line 403 "formula.y"
+  case 75: /* schema_var_list: schema_var_list COMMA schema_var_decl  */
+#line 397 "formula.y"
                                             {
         (yyval.node_list) = (yyvsp[-2].node_list);
         (yyval.node_list)->push_back((yyvsp[0].node));
     }
-#line 2552 "formula_parser.tab.cc"
+#line 2533 "formula_parser.tab.cc"
     break;
 
-  case 78: /* schema_var_decl: IDENTIFIER  */
-#line 410 "formula.y"
+  case 76: /* schema_var_decl: IDENTIFIER  */
+#line 404 "formula.y"
                  {
         /* Arity 0 (formula-level, backward compatible) */
         (yyval.node) = new ASTNode(ASTNode::Term, *(yyvsp[0].str));
         (yyval.node)->rule_name = "0";
         delete (yyvsp[0].str);
     }
-#line 2563 "formula_parser.tab.cc"
+#line 2544 "formula_parser.tab.cc"
     break;
 
-  case 79: /* schema_var_decl: IDENTIFIER LPAREN NUMBER RPAREN  */
-#line 416 "formula.y"
+  case 77: /* schema_var_decl: IDENTIFIER LPAREN NUMBER RPAREN  */
+#line 410 "formula.y"
                                       {
         /* Arity N (predicate-level): P(1), R(2), etc. */
         (yyval.node) = new ASTNode(ASTNode::Term, *(yyvsp[-3].str));
         (yyval.node)->rule_name = *(yyvsp[-1].str);
         delete (yyvsp[-3].str); delete (yyvsp[-1].str);
     }
-#line 2574 "formula_parser.tab.cc"
+#line 2555 "formula_parser.tab.cc"
     break;
 
-  case 80: /* schema_binding: IDENTIFIER COLON formula  */
-#line 425 "formula.y"
+  case 78: /* schema_binding: IDENTIFIER COLON formula  */
+#line 419 "formula.y"
                                {
         /* Arity-0 binding: var_name: formula */
         (yyval.node) = new ASTNode(ASTNode::Term, *(yyvsp[-2].str));
         (yyval.node)->body = (yyvsp[0].node);
         delete (yyvsp[-2].str);
     }
-#line 2585 "formula_parser.tab.cc"
+#line 2566 "formula_parser.tab.cc"
     break;
 
-  case 81: /* schema_binding: IDENTIFIER COLON BACKSLASH lambda_params DOT formula  */
-#line 431 "formula.y"
+  case 79: /* schema_binding: IDENTIFIER COLON BACKSLASH lambda_params DOT formula  */
+#line 425 "formula.y"
                                                            {
         /* Arity-N binding: var_name: \x y. formula */
         (yyval.node) = new ASTNode(ASTNode::Term, *(yyvsp[-5].str));
@@ -2593,31 +2574,31 @@ yyreduce:
         (yyval.node)->args = (yyvsp[-2].node_list);
         delete (yyvsp[-5].str);
     }
-#line 2597 "formula_parser.tab.cc"
+#line 2578 "formula_parser.tab.cc"
     break;
 
-  case 82: /* lambda_params: IDENTIFIER  */
-#line 441 "formula.y"
+  case 80: /* lambda_params: IDENTIFIER  */
+#line 435 "formula.y"
                  {
         (yyval.node_list) = new std::vector<ASTNode*>();
         (yyval.node_list)->push_back(new ASTNode(ASTNode::Term, *(yyvsp[0].str)));
         delete (yyvsp[0].str);
     }
-#line 2607 "formula_parser.tab.cc"
+#line 2588 "formula_parser.tab.cc"
     break;
 
-  case 83: /* lambda_params: lambda_params IDENTIFIER  */
-#line 446 "formula.y"
+  case 81: /* lambda_params: lambda_params IDENTIFIER  */
+#line 440 "formula.y"
                                {
         (yyval.node_list) = (yyvsp[-1].node_list);
         (yyval.node_list)->push_back(new ASTNode(ASTNode::Term, *(yyvsp[0].str)));
         delete (yyvsp[0].str);
     }
-#line 2617 "formula_parser.tab.cc"
+#line 2598 "formula_parser.tab.cc"
     break;
 
 
-#line 2621 "formula_parser.tab.cc"
+#line 2602 "formula_parser.tab.cc"
 
       default: break;
     }
@@ -2862,7 +2843,7 @@ yypushreturn:
 #undef yyls
 #undef yylsp
 #undef yystacksize
-#line 453 "formula.y"
+#line 447 "formula.y"
 
 
 void yyerror(YYLTYPE* loc, yyscan_t scanner, ParseContext* ctx, const char* msg) {

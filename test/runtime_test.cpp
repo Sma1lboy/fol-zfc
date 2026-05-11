@@ -744,8 +744,9 @@ bool test_ordered_pair_axioms_loaded() {
     Runtime rt = load_ordered_pair_axioms();
 
     // Verify all axioms are present (definitions + extensionality from axioms.fol)
+    // eq_elem_l is a congruence axiom in the eq-congruence redesign.
     std::vector<std::string> required_axioms = {
-        "singleton_def", "doubleton_def", "pair_def", "extensionality"
+        "singleton_def", "doubleton_def", "pair_def", "extensionality", "eq_elem_l"
     };
 
     for (const auto& name : required_axioms) {
@@ -757,7 +758,7 @@ bool test_ordered_pair_axioms_loaded() {
 
     // Verify claims are registered
     std::vector<std::string> claims = {
-        "eq_refl", "eq_sym_thm", "eq_trans", "eq_elem_l", "eq_elem_r",
+        "eq_refl", "eq_sym_thm", "eq_trans", "eq_elem_r",
         "pair_injective", "singleton_injective", "singleton_eq_doubleton",
         "doubleton_eq", "pair_elems", "singleton_in_pair", "doubleton_in_pair"
     };
@@ -809,7 +810,7 @@ bool test_execute_ordered_pair_proofs() {
 
     // Check that proofs registered theorems
     std::vector<std::string> expected_theorems = {
-        "eq_refl", "eq_elem_l", "pair_elems", "singleton_in_pair", "singleton_injective", "singleton_eq_doubleton", "doubleton_eq", "doubleton_in_pair",
+        "eq_refl", "pair_elems", "singleton_in_pair", "singleton_injective", "singleton_eq_doubleton", "doubleton_eq", "doubleton_in_pair",
         "pair_first_eq", "pair_second_neq", "pair_second_degenerate", "pair_injective"
     };
 
