@@ -67,20 +67,8 @@ proof eq_elem_r:
     h1 = forall_intro h2
     qed h1
 
-# Proof of eq_elem_l: from eq(x,y) and elem(x,s), derive elem(y,s) via eq_subst.
-proof eq_elem_l:
-    fix x
-    fix y
-    fix s
-    h = assume eq(x, y) & elem(x, s)
-    h_eq = and_elim_l h
-    h_elem = and_elim_r h
-    h_result = eq_subst h_eq, h_elem
-    h_impl = implies_intro h_result
-    h3 = forall_intro h_impl
-    h2 = forall_intro h3
-    h1 = forall_intro h2
-    qed h1
+# eq_elem_l is now an axiom (first-position elem congruence, not derivable
+# from extensionality) — see ordered_pair.fol.def. No proof entry.
 
 # Proof of eq_trans: chain membership biconditionals from eq(x,y) and eq(y,z).
 proof eq_trans:

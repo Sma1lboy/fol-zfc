@@ -41,8 +41,16 @@ claim eq_sym_thm: forall x. forall y. (eq(x, y) -> eq(y, x))
 
 claim eq_trans: forall x. forall y. forall z. ((eq(x, y) & eq(y, z)) -> eq(x, z))
 
-claim eq_elem_l: forall x. forall y. forall s. ((eq(x, y) & elem(x, s)) -> elem(y, s))
+# eq_elem_l: substitutivity of equality in elem's FIRST argument.
+# Admitted as an axiom — NOT derivable from extensionality alone
+# (extensionality only constrains elem's second argument; a counter-model
+# survives all ZF axioms in pure FOL). Sound in standard ZFC, which is
+# FOL= with Leibniz built into the logic. The non-hack replacement for the
+# kernel eq_subst rule's first-position case.
+axiom eq_elem_l: forall x. forall y. forall s. ((eq(x, y) & elem(x, s)) -> elem(y, s))
 
+# eq_elem_r: substitutivity in elem's SECOND argument — derivable from
+# extensionality (proven in ordered_pair.fol.proof).
 claim eq_elem_r: forall x. forall s. forall t. ((eq(s, t) & elem(x, s)) -> elem(x, t))
 
 # ============================================================
