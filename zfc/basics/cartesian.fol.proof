@@ -158,10 +158,20 @@ proof rel_elem_in_cart_prod:
     sym_yv1 = forall_elim sym, y
     sym_yv2 = forall_elim sym_yv1, v
     h_eq_vy = implies_elim sym_yv2, h_eq_yv
-    # eq_subst: eq(u, x), elem(u, a) -> elem(x, a)
-    h_xa = eq_subst h_eq_ux, h_ua
-    # eq_subst: eq(v, y), elem(v, b) -> elem(y, b)
-    h_yb = eq_subst h_eq_vy, h_vb
+    # eq(u, x), elem(u, a) -> elem(x, a) via eq_elem_l
+    _eelA = use eq_elem_l
+    _eelA1 = forall_elim _eelA, u
+    _eelA2 = forall_elim _eelA1, x
+    _eelA3 = forall_elim _eelA2, a
+    _conjA = and_intro h_eq_ux, h_ua
+    h_xa = implies_elim _eelA3, _conjA
+    # eq(v, y), elem(v, b) -> elem(y, b) via eq_elem_l
+    _eelB = use eq_elem_l
+    _eelB1 = forall_elim _eelB, v
+    _eelB2 = forall_elim _eelB1, y
+    _eelB3 = forall_elim _eelB2, b
+    _conjB = and_intro h_eq_vy, h_vb
+    h_yb = implies_elim _eelB3, _conjB
     h_result = and_intro h_xa, h_yb
     # Close three exists scopes (result doesn't contain v, u, or w)
     h_close_v = exists_intro h_result
