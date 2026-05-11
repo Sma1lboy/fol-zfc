@@ -99,7 +99,12 @@ proof inductive_set_exists:
     esym1 = forall_elim esym, s0
     esym2 = forall_elim esym1, y0
     h_eq_ys = implies_elim esym2, h_eq_sy
-    h_s0_in = eq_subst h_eq_ys, h_y0_in
+    _eelN1 = use eq_elem_l
+    _eelN1a = forall_elim _eelN1, y0
+    _eelN1b = forall_elim _eelN1a, s0
+    _eelN1c = forall_elim _eelN1b, wI
+    _conjN1 = and_intro h_eq_ys, h_y0_in
+    h_s0_in = implies_elim _eelN1c, _conjN1
     # Close scopes: succ assume, s0 fix, y0 exists
     h_succ_impl = implies_intro h_s0_in
     h_forall_s = forall_intro h_succ_impl
@@ -230,7 +235,12 @@ proof zero_in_nat:
     esym1 = forall_elim esym, e
     esym2 = forall_elim esym1, e0
     h_eq_rev = implies_elim esym2, h_eq
-    h_e_in_a = eq_subst h_eq_rev, h_e0_in
+    _eelN2 = use eq_elem_l
+    _eelN2a = forall_elim _eelN2, e0
+    _eelN2b = forall_elim _eelN2a, e
+    _eelN2c = forall_elim _eelN2b, a0
+    _conjN2 = and_intro h_eq_rev, h_e0_in
+    h_e_in_a = implies_elim _eelN2c, _conjN2
     # Close e0 exists scope
     h_e_in_a_closed = exists_intro h_e_in_a
     h_impl_a = implies_intro h_e_in_a_closed
