@@ -1,31 +1,43 @@
-# Path 1: L1 primitive eq_subst (kernel)
-proof subst_kernel:
+# Path 1: substitutivity in elem's FIRST argument, via the eq_elem_l axiom.
+proof subst_first:
     fix x
     fix y
+    fix s
     h_eq_a = use data_eq
-    h_eq = forall_elim h_eq_a, x
-    h_eq_xy = forall_elim h_eq, y               # eq(x, y)
-    h_q_all = use data_q
-    h_q_x = forall_elim h_q_all, x              # Q(x)
-    h_q_y = eq_subst h_eq_xy, h_q_x             # Q(y) via L1 kernel rule
-    h1 = forall_intro h_q_y
+    h_eq_b = forall_elim h_eq_a, x
+    h_eq_xy = forall_elim h_eq_b, y             # eq(x, y)
+    h_el_a = use data_elem
+    h_el_b = forall_elim h_el_a, x
+    h_el_xs = forall_elim h_el_b, s             # elem(x, s)
+    h_conj = and_intro h_eq_xy, h_el_xs         # eq(x,y) & elem(x,s)
+    h_lemma = use eq_elem_l
+    h_l_a = forall_elim h_lemma, x
+    h_l_b = forall_elim h_l_a, y
+    h_l_xys = forall_elim h_l_b, s              # (eq(x,y) & elem(x,s)) -> elem(y,s)
+    h_el_ys = implies_elim h_l_xys, h_conj      # elem(y, s)
+    h1 = forall_intro h_el_ys
     h2 = forall_intro h1
-    qed h2
+    h3 = forall_intro h2
+    qed h3
 
-# Path 2: L3 subst_schema with explicit lambda P (no fixed-var references)
-proof subst_stdlib:
-    fix x
-    fix y
+# Path 2: substitutivity in elem's SECOND argument, via the eq_elem_r theorem.
+proof subst_second:
+    fix a
+    fix s
+    fix t
     h_eq_a = use data_eq
-    h_eq = forall_elim h_eq_a, x
-    h_eq_xy = forall_elim h_eq, y
-    h_q_all = use data_q
-    h_q_x = forall_elim h_q_all, x
-    h_schema = schema_inst subst_schema { P: \z. Q(z) }
-    h_a = forall_elim h_schema, x
-    h_ab = forall_elim h_a, y                   # eq(x,y) -> Q(x) -> Q(y)
-    h_then = implies_elim h_ab, h_eq_xy         # Q(x) -> Q(y)
-    h_q_y = implies_elim h_then, h_q_x          # Q(y)
-    h1 = forall_intro h_q_y
+    h_eq_b = forall_elim h_eq_a, s
+    h_eq_st = forall_elim h_eq_b, t             # eq(s, t)
+    h_el_a = use data_elem
+    h_el_b = forall_elim h_el_a, a
+    h_el_as = forall_elim h_el_b, s             # elem(a, s)
+    h_conj = and_intro h_eq_st, h_el_as         # eq(s,t) & elem(a,s)
+    h_lemma = use eq_elem_r
+    h_l_a = forall_elim h_lemma, a
+    h_l_b = forall_elim h_l_a, s
+    h_l_ast = forall_elim h_l_b, t              # (eq(s,t) & elem(a,s)) -> elem(a,t)
+    h_el_at = implies_elim h_l_ast, h_conj      # elem(a, t)
+    h1 = forall_intro h_el_at
     h2 = forall_intro h1
-    qed h2
+    h3 = forall_intro h2
+    qed h3

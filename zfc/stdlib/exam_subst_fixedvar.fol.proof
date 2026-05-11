@@ -1,20 +1,33 @@
-proof subst_with_fixed:
-    fix x
-    fix y
-    fix s
-    h_eq_a = use data_eq
-    h_eq_b = forall_elim h_eq_a, x
-    h_eq = forall_elim h_eq_b, y                # eq(x, y)
-    h_r_a = use data_q
-    h_r_b = forall_elim h_r_a, x
-    h_r_xs = forall_elim h_r_b, s               # R(x, s)
-    # P = \z. R(z, s)  ← references fixed var s
-    h_schema = schema_inst subst_schema { P: \z. R(z, s) }
-    h_a = forall_elim h_schema, x
-    h_ab = forall_elim h_a, y                   # eq(x,y) -> R(x,s) -> R(y,s)
-    h_then = implies_elim h_ab, h_eq            # R(x,s) -> R(y,s)
-    h_r_ys = implies_elim h_then, h_r_xs        # R(y, s)
-    h1 = forall_intro h_r_ys
+# Reproduce the FixedVar serialization path via iota_body_cong.
+# The lambda `\u v. S(u, v, w)` references the outer fixed var `w`.
+proof iota_cong_with_fixed:
+    fix w
+    fix a
+    fix b
+    # Build the member-wise iff hypothesis: forall _v. (S(a,_v,w) <-> S(b,_v,w)).
+    fix v
+    h_s_all = use data_s
+    h_s_a1 = forall_elim h_s_all, a
+    h_s_a2 = forall_elim h_s_a1, v
+    h_s_aw = forall_elim h_s_a2, w              # S(a, v, w)
+    h_s_b1 = forall_elim h_s_all, b
+    h_s_b2 = forall_elim h_s_b1, v
+    h_s_bw = forall_elim h_s_b2, w              # S(b, v, w)
+    # forward: S(a,v,w) -> S(b,v,w)
+    h_fwd_a = assume S(a, v, w)
+    h_fwd_imp = implies_intro h_s_bw
+    # backward: S(b,v,w) -> S(a,v,w)
+    h_bwd_a = assume S(b, v, w)
+    h_bwd_imp = implies_intro h_s_aw
+    h_iff_v = iff_intro h_fwd_imp, h_bwd_imp    # S(a,v,w) <-> S(b,v,w)
+    h_iff_all = forall_intro h_iff_v            # forall _v. (S(a,_v,w) <-> S(b,_v,w))
+    # Instantiate iota_body_cong with a lambda referencing fixed var w.
+    h_schema = schema_inst iota_body_cong { P: \u v. S(u, v, w) }
+    h_sc_a = forall_elim h_schema, a
+    h_sc_ab = forall_elim h_sc_a, b
+    # (forall _v. (S(a,_v,w) <-> S(b,_v,w))) -> eq((iota _v. S(a,_v,w)), (iota _v. S(b,_v,w)))
+    h_eq = implies_elim h_sc_ab, h_iff_all
+    h1 = forall_intro h_eq
     h2 = forall_intro h1
     h3 = forall_intro h2
     qed h3

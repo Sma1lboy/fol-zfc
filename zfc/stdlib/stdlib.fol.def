@@ -1,5 +1,17 @@
 # Layer 3 stdlib — derived theorems.
-# All schemas declared here are NOT axioms — they are claims to be proved.
-
-# Position-aware Leibniz substitution.
-schema subst_schema [P(1)]: forall a. forall b. (eq(a, b) -> P(a) -> P(b))
+#
+# subst_schema (the old position-aware Leibniz substitution schema) has
+# been REMOVED. It quantified over an arbitrary predicate P and could only
+# be discharged by the kernel rule `eq_subst`. With `eq_subst` removed from
+# the kernel, subst_schema is no longer provable.
+#
+# It has been superseded by the eq_congruence design: the `eq_elem_l`
+# axiom (substitutivity of equality in elem's first argument) plus the
+# derived congruence lemmas (eq_elem_r, pair_cong_l/r, rel_elem_cong_l/r,
+# subset_cong_l, ...). See zfc/basics/ — in particular ordered_pair.fol.def
+# and eq_congruence.fol.def.
+#
+# This header carries no real content anymore. The grammar requires at
+# least one statement per file, so a single trivial tautology is kept as a
+# placeholder. classical.fol.def can still `include "stdlib.fol.def"`.
+claim stdlib_placeholder: forall x. (P(x) -> P(x))

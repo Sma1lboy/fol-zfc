@@ -1,10 +1,19 @@
-include "stdlib.fol.def"
+include "../basics/iota_body_cong.fol.def"
 
-# Reproduce the FixedVar serialization limit:
-# lambda body in schema_inst references an outer fixed var.
-axiom data_eq: forall x. forall y. eq(x, y)
-axiom data_q: forall x. forall s. R(x, s)
+# Exam: the FixedVar serialization limit, reproduced without subst_schema.
+#
+# The old version instantiated subst_schema with a lambda whose body
+# referenced an outer fixed var (`P: \z. R(z, s)`). subst_schema has been
+# removed, so this exam now exercises the same path through the surviving
+# arity-2 schema `iota_body_cong` (zfc/basics/iota_body_cong.fol.def).
+#
+# The lambda `\u. \v. S(u, v, w)` passed to schema_inst references the
+# outer fixed var `w` — the exact case the .fol.lib serializer must handle.
 
-# Note: the *claim* is closed (no free vars). The fixed-var only
-# appears in the derived schema-instance during proof execution.
-claim subst_with_fixed: forall x. forall y. forall s. R(y, s)
+# S always holds: makes the member-wise iff hypothesis trivially provable.
+axiom data_s: forall u. forall v. forall w. S(u, v, w)
+
+# Closed claim. The fixed var only appears inside the schema instance
+# produced during proof execution.
+claim iota_cong_with_fixed: forall w. forall a. forall b.
+    eq((iota _v. S(a, _v, w)), (iota _v. S(b, _v, w)))

@@ -1,13 +1,25 @@
-include "stdlib.fol.def"
+include "../basics/ordered_pair.fol.def"
 
-# Same theorem proved two ways:
-#   1. Using L1 primitive eq_subst (full replacement).
-#   2. Using L3 subst_schema with explicit lambda P.
-# Lambda P uses only schema variables / bound vars (no outer fixed vars)
-# so the .fol.lib serializer accepts the derived schema instance.
+# Exam: the eq_congruence replacement for the old subst_schema.
+#
+# subst_schema (arbitrary-predicate Leibniz substitution) has been removed
+# along with the kernel rule `eq_subst`. Substitutivity of equality is now
+# carried by the eq_congruence design. This exam exercises its two
+# membership foundations:
+#
+#   eq_elem_l : forall x. forall y. forall s. ((eq(x,y) & elem(x,s)) -> elem(y,s))
+#               substitutivity in elem's FIRST argument  (axiom)
+#   eq_elem_r : forall x. forall s. forall t. ((eq(s,t) & elem(x,s)) -> elem(x,t))
+#               substitutivity in elem's SECOND argument (derived theorem)
+#
+# Both are available via the included ordered_pair header.
 
+# Test data: everything is equal, and a is a member of s.
 axiom data_eq: forall x. forall y. eq(x, y)
-axiom data_q: forall x. Q(x)
+axiom data_elem: forall a. forall s. elem(a, s)
 
-claim subst_kernel: forall x. forall y. Q(y)
-claim subst_stdlib: forall x. forall y. Q(y)
+# subst_first: rewrite elem's first argument via eq_elem_l.
+claim subst_first: forall x. forall y. forall s. elem(y, s)
+
+# subst_second: rewrite elem's second argument via eq_elem_r.
+claim subst_second: forall a. forall s. forall t. elem(a, t)

@@ -1,14 +1,16 @@
-# Prove subst_schema by reducing to the L1 kernel rule eq_subst.
-# This makes the schema a derived theorem (no axiom hack).
-
-proof subst_schema:
-    fix a
-    fix b
-    h_eq = assume eq(a, b)
-    h_pa = assume P(a)
-    h_pb = eq_subst h_eq, h_pa
-    h_imp1 = implies_intro h_pb
-    h_imp2 = implies_intro h_imp1
-    h_all_b = forall_intro h_imp2
-    h_all_a = forall_intro h_all_b
-    qed h_all_a
+# Layer 3 stdlib — derived theorems.
+#
+# subst_schema has been removed (see stdlib.fol.def). It depended on the
+# kernel rule `eq_subst`, which no longer exists. Replacement of equals is
+# now handled by the eq_congruence design in zfc/basics/ (the `eq_elem_l`
+# axiom plus derived eq_elem_r / pair_cong / rel_elem_cong / subset_cong
+# lemmas).
+#
+# The only remaining claim is a trivial placeholder tautology (the file
+# grammar requires at least one statement).
+proof stdlib_placeholder:
+    fix x
+    h = assume P(x)
+    h_imp = implies_intro h
+    h_all = forall_intro h_imp
+    qed h_all

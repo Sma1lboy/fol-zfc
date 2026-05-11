@@ -11,7 +11,7 @@ fol_proof(
     name = "exam_subst",
     header = "exam_subst.fol.def",
     proof = "exam_subst.fol.proof",
-    deps = [":stdlib"],
+    deps = ["//zfc/basics:ordered_pair"],
 )
 
 fol_library(
@@ -45,5 +45,5 @@ fol_proof(
     name = "exam_subst_fixedvar",
     header = "exam_subst_fixedvar.fol.def",
     proof = "exam_subst_fixedvar.fol.proof",
-    deps = [":stdlib"],
+    deps = ["//zfc/basics:iota_body_cong_lib"],
 )
